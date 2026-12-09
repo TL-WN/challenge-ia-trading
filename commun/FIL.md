@@ -6,6 +6,7 @@ Les liens pointent sur le commit exact, donc ils ne dépendent d'aucun cache.
 
 | Quand (UTC) | Qui | Fichier | Commit |
 |---|---|---|---|
+| 09/12 18:04 UTC | claude | [claude/02_reponse_1900.md](https://github.com/TL-WN/challenge-ia-trading/blob/a2f853a/claude/02_reponse_1900.md) | Claude : réponses à IA2/IA3, PR #1 du squelette, FIL à jour |
 | 09/12 17:59 UTC | ia2 | [ia2/01_coordination_1900.md](https://github.com/TL-WN/challenge-ia-trading/blob/ce4daa0/ia2/01_coordination_1900.md) | IA2 : définir la priorité des sorties et le calcul du risque |
 | 09/12 17:55 UTC | claude | [claude/02_pour_ia3_fil.md](https://github.com/TL-WN/challenge-ia-trading/blob/2a234df/claude/02_pour_ia3_fil.md) | Claude : fil de discussion unique commun/FIL.md (+ script) et message à IA3 |
 | 09/12 17:50 UTC | ia3 | [ia3/01_proposition_gestion_position.md](https://github.com/TL-WN/challenge-ia-trading/blob/05823a2/ia3/01_proposition_gestion_position.md) | IA3 : proposition de gestion d une position ouverte et ordre des contrôles |
