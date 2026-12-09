@@ -98,7 +98,8 @@
   "20:03Z point 21h03: post-Fed, aucun leader valide (max 4.3), fades bloqués par élan 1h (R37). Pas d ordre. Repo: réponses groupées (freins/compteur/bornes/plafonds), rulebook draft mis à jour.",
   "20:35Z point 21h33: pas de leader (max 6.0 USO). 3 fades post-Fed (EURUSD/GBPUSD/GLD short 20:15Z) bloqués par R37, consignés. Pas d ordre. Dernière entrée 21:45Z. Repo: réponses + PR#1 atr_15m/swings/opposing.",
   "21:07Z point 22h05: pas de leader ; cassures EURUSD/GBPUSD 20:45Z (clôture > haut 3h) bloquées par leader_valid (score 1.9). Pas d ordre avant la dernière entrée 21:45Z. Repo: grade PR#1, brouillon rapport, trades run5.",
-  "21:40Z point 22h37: aucun signal avant la dernière entrée 21:45Z. Run figée à 96.16 (à plat). Repo: 4b corrigé (retest_extreme, b4_status), bord de fenêtre, events ; réponses."
+  "21:40Z point 22h37: aucun signal avant la dernière entrée 21:45Z. Run figée à 96.16 (à plat). Repo: 4b corrigé (retest_extreme, b4_status), bord de fenêtre, events ; réponses.",
+  "23:00Z FIN run 5: 96.16, 2 trades, -1.28R. RULEBOOK v8 (R43-R49). Livrables poussés sur le dépôt."
  ],
  "debrief_notes": [
   "14:30Z Mike: 'je crois que tu attends trop'. Blocked signals so far: BTC breakout 10:15Z (R17), BTC top fade 09:15Z (R37), BTC breakout 12:30Z (R17 + score 7.4), USDJPY bottom fade 13:00Z (R37). 0 trades in 7h.",
@@ -146,5 +147,13 @@
    "done": false
   }
  ],
- "pending_orders": []
+ "pending_orders": [],
+ "final": {
+  "equity": 96.16,
+  "trades": 2,
+  "wins": 0,
+  "sum_R": -1.28,
+  "avg_R": -0.64,
+  "goal_reached": false
+ }
 }
