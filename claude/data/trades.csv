@@ -11,7 +11,7 @@ run,id,symbole,sens,type,ts_signal_utc,entree,stop,objectifs,sortie,pnl_usd,R,no
 2,3,BTC-USD,long,cassure 15m,2026-12-08T05:45Z,47521.8,47148.8,48641,47564 (fin de run),0.64,0.11,
 3,1,BTC-USD,long,cassure 15m,2026-12-08T08:45Z,47780.5,47343.4,49091.5,47343.4 (stop 10:40Z),-6.00,-1.0,mèche de 45 $ puis 47785
 3,2,IWM,long,cassure 15m,2026-12-08T20:15Z,270.73,270.37,271.81,270.37 (stop 20:50Z),-5.64,-1.0,
-4,1,BTC-USD,long,rejet range,2026-12-08T23:45Z,47283.6,47242.6,47440.9 / 47600,½ 47440.9 + ½ 47600,4.89,1.63,données Coinbase (trou Yahoo)
+4,1,BTC-USD,long,rejet range,2026-12-08T23:45Z,47283.6,47138.6,47440.9 / 47600,½ 47440.9 + ½ 47600,4.89,1.63,données Coinbase (trou Yahoo)
 4,2,AUDUSD=X,long,rejet range,2026-12-09T00:30Z,0.657808,0.657495,0.658025 / 0.6584,½ 0.658025 + ½ 0.6584,3.07,1.29,risque plafonné à 2.38 $ (levier 50:1)
 4,3,BTC-USD,long,rejet range,2026-12-09T03:00Z,47076.7,46881.3,47385 / 47780,46881.3 (stop 03:25Z),-3.00,-1.0,
 4,4,USDJPY=X,short,rejet range,2026-12-09T04:15Z,160.975,161.002,160.875 / 160.77,161.002 (stop 05:05Z),-0.88,-1.0,stop pris de 0.002
