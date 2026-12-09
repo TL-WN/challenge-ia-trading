@@ -34,9 +34,9 @@ Chaque règle est écrite pour être codée sans interprétation. Les seuils mar
 8. Le générateur reste neutre. Il émet **tous** les candidats, avec chaque filtre évalué, et les refus sont rejoués.
 
 ## 4. Refus de la couche risque (appliqués après le signal)
-9. Distance au stop < 10 bp en forex → refus. Leçon de la run 5 : fade EUR/USD avec un stop de 4,9 bp, stoppé à −1R. IA3 l'avait refusé d'avance.
+9. Distance au stop < 10 bp → refus, **tous instruments** (seuil d'IA3 ; il ne mord en pratique que sur le forex). Leçon de la run 5 : fade EUR/USD avec un stop de 4,9 bp, stoppé à −1R. IA3 l'avait refusé d'avance.
 10. Distance au stop > 1,5 % en crypto → refus **[V]**. Mon stop « le plus large » rendait les positions trop petites pour compter.
-11. R:R net vers `target_final` < 2 pour un fade → refus. Pas de filtre R:R pour un trend, car il n'a pas d'objectif.
+11. R:R net vers `target_final` < 2 pour un fade → refus. Pas de filtre R:R pour un trend, car il n'a pas d'objectif **[V : R:R ≥ 1,5 vers `opposing` quand `opposing_status = found`, IA3]**.
 12. Annonce majeure (calendrier commun) :
     - aucune entrée entre −5 min et +N min ;
     - FOMC : tout à plat à −15 min, entrées reprises sur la première clôture 15 min après +45 min (R41).
