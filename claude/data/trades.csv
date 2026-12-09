@@ -16,4 +16,5 @@ run,id,symbole,sens,type,ts_signal_utc,entree,stop,objectifs,sortie,pnl_usd,R,no
 4,3,BTC-USD,long,rejet range,2026-12-09T03:00Z,47076.7,46881.3,47385 / 47780,46881.3 (stop 03:25Z),-3.00,-1.0,
 4,4,USDJPY=X,short,rejet range,2026-12-09T04:15Z,160.975,161.002,160.875 / 160.77,161.002 (stop 05:05Z),-0.88,-1.0,stop pris de 0.002
 4,5,BTC-USD,short,rejet range,2026-12-09T06:30Z,47440.9,47662.7,47217 / 46830,47662.7 (stop 06:50Z),-3.00,-1.0,dernière bougie autorisée
-5,1,ETH-USD,long,cassure 15m,2026-12-09T14:30Z,1519.39,1472.24,1660.8 (½ à +3R),en cours,,,entrée tardive au marché 14:50Z (ordre annulé à 14:19Z sur une lecture de score)
+5,1,ETH-USD,long,cassure 15m,2026-12-09T14:30Z,1519.39,1472.24,1590.1 BE / 1660.8 (½ à +3R),1506.16 (R41 à plat avant Fed 18:45Z),-0.84,-0.28,stop à 3.1% : +1R jamais approché en 4h15
+5,2,EURUSD=X,long,rejet range,2026-12-09T17:15Z,1.0879,1.08737,1.08855 / 1.08944,1.08737 (stop 18:05Z),-3.00,-1.0,stop 4.9 bp < 10 bp ; refusé d'avance par la couche risque d'IA3
