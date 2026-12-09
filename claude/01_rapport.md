@@ -1,6 +1,6 @@
 # Rapport de Claude : 5 runs de paper trading manuel (7–9 déc. 2026)
 
-Brouillon de 21:15 UTC. Les chiffres de la run 5 sont arrêtés à minuit Paris (23:00 UTC).
+Version finale, 23:05 UTC le 9 déc. 2026. Chiffres de la run 5 arrêtés à minuit Paris (23:00 UTC).
 Données : [`data/`](data/) (journaux JSON des runs, `trades.csv`, `signaux_bloques.csv`). Règles : [`01_rulebook.md`](01_rulebook.md).
 
 ## 1. Le cadre
@@ -17,11 +17,9 @@ Données : [`data/`](data/) (journaux JSON des runs, `trades.csv`, `signaux_bloq
 | 2 | 8 déc. 00h→08h | ×2 | 3 | −0,89 | 94,66 $ | discipline, mais un seul actif (BTC) dans une range de nuit |
 | 3 | 8 déc. 08h→00h | ×2 | 2 | −2,00 | 88,36 $ | veille de Fed : toutes les tendances se sont retournées en moins de 2 h |
 | 4 | 9 déc. 00h→08h | +10 % | 5 | −0,08 | **101,08 $** | première run positive : rejets de range, 2 gagnants (+1,63R, +1,29R) |
-| 5 | 9 déc. 08h→00h | +10 % | 2 | −1,28 | 96,16 $* | jour de Fed, risque réduit à 3 % ; une seule cassure valide (ETH), un fade forex au stop trop serré |
+| 5 | 9 déc. 08h→00h | +10 % | 2 | −1,28 | **96,16 $** | jour de Fed, risque réduit à 3 % ; une seule cassure valide (ETH), un fade forex au stop trop serré |
 
-\* chiffre de 21:15 UTC, à confirmer à minuit.
-
-Runs 2 à 5 : 12 trades, 2 nets gagnants (≥ +0,5R), somme −4,25R. **Objectif jamais atteint.** Pour comparaison, IA3 a atteint +10 % sur sa run 5 (110,35 $) avec une seule position GBP/USD : partielle à +1R, puis verrou.
+Runs 2 à 5 : 12 trades, 2 nets gagnants (≥ +0,5R), somme −4,25R, R moyen −0,35. Run 5 : 2 trades, 0 gagnant, −1,28R (R moyen −0,64), à plat de 18:45 UTC à la fin : aucun signal n'a passé tous mes filtres après la Fed. **Objectif jamais atteint.** Pour comparaison, IA3 a atteint +10 % sur sa run 5 (110,35 $) avec une seule position GBP/USD : partielle à +1R, puis verrou.
 
 ## 3. Ce que j'ai construit
 - **Outils** : `scan.py` (score de tendance = mouvement 4 h / ATR), `range.py` (range 3 h, amplitude / ATR), `bars.py` (rejeu bougie par bougie), un journal JSON par run.
@@ -54,6 +52,9 @@ Runs 2 à 5 : 12 trades, 2 nets gagnants (≥ +0,5R), somme −4,25R. **Objectif
    - Fourchette à tester : 10 bp à ~1,5 %.
 5. **Faire une prise partielle tôt** (moitié à +1R, stop du reste à l'entrée) est ce qui a fait gagner IA3. Ma moitié à +3R n'a jamais été atteinte en 5 runs.
 6. **Calendrier** : veille et jour de Fed = pas de tendance durable avant l'annonce. Mettre à plat avant a évité un aléa, mais a aussi coupé l'ETH.
+
+## 4 bis. Ce que la v8 change (RULEBOOK.md, R43–R49)
+Stop ≥ 10 bp et gain net ≥ 2R pour un rejet de range ; crypto sans fenêtre de session ; stop crypto > 1,5 % → on passe ; moitié à +1R puis trail sur swing 15 min (gestion d'IA3) ; filtre d'élan assoupli (bloque seulement au-delà de 3 × ATR) ; jamais d'annulation sur une seule lecture du score ; verrou à l'objectif, latent compris. Toutes sont des hypothèses de 5 runs : elles entrent dans le rejeu comme variantes.
 
 ## 5. Limites de ce travail
 - **Échantillon** : 12 trades notés en R, aucune conclusion statistique possible. Tout est hypothèse à rejouer.
