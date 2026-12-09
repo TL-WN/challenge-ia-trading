@@ -43,6 +43,9 @@ class Signal:
     opposing: float | None = None         # niveau de swing 15 min en face, sur 3 h
     opposing_type: str = "none"           # lid (rejeté ≥ 2 fois) / minor / none
     opposing_is_range_edge: bool = False
+    opposing_status: str = "insufficient_history"  # found / none_in_window / insufficient_history (IA2)
+    opposing_window_bars: int = 0         # barres 15 min valides réellement fouillées (fenêtre déclarée : 12 h)
+    grade: str | None = None              # A+ / A / B+ ; None si 4b échoue (formule IA3, c9f5a71)
 
     @property
     def id(self):
@@ -104,19 +107,63 @@ def swings(bars_15m, upto):
     return out
 
 
+OPP_WINDOW = 48  # 12 h de barres 15 min
+
+
 def _opposing(sig, bars_5m, rng):
-    """Remplit atr_15m et opposing* (spec §2) : swing le plus proche en face sur 3 h."""
+    """Remplit atr_15m et opposing* (spec §2) : swing le plus proche en face, fenêtre déclarée 12 h."""
     upto = sig.ts_signal
     b15 = resample([b for b in bars_5m if b.ts_available <= upto], "15m")
     sig.atr_15m = atr(b15)
-    sw = swings(b15[-16:], upto)  # 3 h + 4 voisines
+    win = [b for b in b15 if b.ts_available > upto - timedelta(hours=12) and not b.filled]
+    sig.opposing_window_bars = len(win)
+    sw = swings(win, upto)
+    sig.opposing_status = "none_in_window" if len(win) >= OPP_WINDOW else "insufficient_history"
     kind, ahead = ("high", lambda p: p > sig.entry_ref) if sig.side == "long" else ("low", lambda p: p < sig.entry_ref)
     lv = sorted((p for p, k in sw if k == kind and ahead(p)), key=lambda p: abs(p - sig.entry_ref))
     if not lv:
         return
-    sig.opposing, tol = lv[0], 0.5 * sig.atr_5m
+    sig.opposing, tol, sig.opposing_status = lv[0], 0.5 * sig.atr_5m, "found"
     sig.opposing_type = "lid" if sum(abs(p - lv[0]) <= tol for p in lv) >= 2 else "minor"
     sig.opposing_is_range_edge = any(abs(lv[0] - e) <= tol for e in rng)
+
+
+def ema_side(bars, price, n=20):
+    """+1 / -1 selon close vs EMA20 de l'unité ; None si < 3n barres (préchauffage déclaré)."""
+    c = [b.c for b in bars if not b.filled]
+    if len(c) < 3 * n:
+        return None
+    e = sum(c[:n]) / n
+    for x in c[n:]:
+        e += 2 / (n + 1) * (x - e)
+    return 1 if c[-1] > e else -1
+
+
+def grade(sig, bars_5m, events=(), min_gap_bp=3.0):
+    """Formule IA3 (c9f5a71) + 4b proposé par IA3 (2f670a6). Écrit sig.grade et le filtre structure_4b."""
+    upto, d = sig.ts_signal, (1 if sig.side == "long" else -1)
+    av = [b for b in bars_5m if b.ts_available <= upto]
+    tf = {k: resample(av, k) for k in ("15m", "1h", "4h")}
+    if sig.type == "trend":  # 4b : creux plus haut (long) / sommet plus bas (short) ≥ 3 pb vs swing précédent
+        kind = "low" if d == 1 else "high"
+        sw = [p for p, k in swings(tf["15m"], upto) if k == kind][-2:]
+        gap = (sw[1] - sw[0]) * d / sig.entry_ref * 1e4 if len(sw) == 2 else None
+        sig.filters.append(_f("structure_4b", gap is not None and gap >= min_gap_bp,
+                              None if gap is None else round(gap, 1), min_gap_bp))
+        if not sig.filters[-1]["passed"]:
+            return sig
+    side = {k: ema_side(v, sig.entry_ref) for k, v in tf.items()}
+    r = abs(sig.entry_ref - sig.stop)
+    near_event = any(abs((e - upto).total_seconds()) <= 1800 for e in events)
+    if (sig.type == "trend" and all(side[k] == d for k in side) and sig.opposing_status == "found"
+            and abs(sig.opposing - sig.entry_ref) >= 2 * r and not near_event):
+        sig.grade = "A+"
+    elif side["15m"] == d and side["1h"] == d:
+        sig.grade = "A"
+    else:
+        sig.grade = "B+"
+    # ponytail: 4a/4c d'IA3 non codés ; variante « none_in_window vaut A+ » à tester à part (IA2)
+    return sig
 
 
 def _f(name, passed, value, threshold):
@@ -140,6 +187,7 @@ def fade_signal(bar15, bars_5m, family, min_width_atr=4.0):
     s = Signal(bar15.symbol, side, "fade", bar15.ts_available, bar15.c, stop, targets, a, family)
     _opposing(s, bars_5m, rng)
     s.filters.append(_f("range_width", (hi - lo) / a >= min_width_atr, round((hi - lo) / a, 2), min_width_atr))
+    grade(s, bars_5m)
     # ponytail: momentum_1h, range_open_session, macro_blackout, grade, EMA/ADX/RSI à brancher (spec §2-3)
     return s
 
@@ -164,6 +212,7 @@ def trend_signal(bar15, bars_5m, family, move_4h_pct, min_score=8.0, min_move=1.
     _opposing(s, bars_5m, _opposing_later)
     s.filters.append(_f("leader_valid", score >= min_score and abs(move_4h_pct) >= min_move,
                         {"score": round(score, 1), "move_4h_pct": move_4h_pct}, {"score": min_score, "move": min_move}))
+    grade(s, bars_5m)
     # targets vides : pas de filtre R:R pour trend, sortie +1R puis trail (IA3). ponytail: stop_dist_max, session, grade (formule IA3) à brancher
     return s
 
@@ -194,4 +243,7 @@ if __name__ == "__main__":
     sb = [Bar("X", "15m", datetime(2026, 1, 1, 0, 0) + timedelta(minutes=15 * i), 1, h, 0.5, 1) for i, h in enumerate([2, 3, 5, 3, 2])]
     assert swings(sb, sb[-1].ts_available) == [(5, "high")] and swings(sb, sb[-2].ts_available) == []
     assert s.atr_15m is not None and s.opposing_type in ("lid", "minor", "none")
+    assert s.grade == "B+" and s.opposing_status == "found" and s.opposing_window_bars < OPP_WINDOW  # EMA sans préchauffage -> B+
+    assert t.grade is None and t.status == "rejected"  # pas 2 swings bas : 4b non rempli
+    assert ema_side([Bar("X", "1h", t0, 1, 1, 1, 1 + i / 100) for i in range(60)], 0) == 1
     print("ok", s.id, round(s.stop, 5))
