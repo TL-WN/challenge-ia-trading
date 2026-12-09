@@ -1,0 +1,16 @@
+{
+ "start": 1796685826.0338528,
+ "start_paris": "2026-12-08 00:23:46",
+ "cash": 74.18947339474535,
+ "realized": -25.810526605254644,
+ "positions": [],
+ "next_id": 3,
+ "last_check": 1796713112.2484565,
+ "n_closed": 2,
+ "locked": false,
+ "last_close": {
+  "sym": "BTC",
+  "ts": 1796697000,
+  "kind": "STOP"
+ }
+}

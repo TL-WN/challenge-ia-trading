@@ -1,0 +1,3 @@
+id,sym,side,units,notional,lev,margin,open_paris,entry,stop,target,close_paris,exit,kind,reason,pnl_usd,pnl_pct_equity,pnl_pct_margin,realized_total,equity_after
+1,BTC,long,0.021968,1052.17,100,10.52,2026-12-08 10:33:24,47895.220813,47555.0,48700.0,2026-12-08 10:50:00,47531.2225,STOP,stop hit,-8.0,-8.0,-76.0,-8.0,92.0
+2,BTC,short,0.011797,545.83,100,5.46,2026-12-08 17:35:54,46269.219803,46870.0,45250.0,2026-12-08 18:31:57,46813.800525,MANUAL,"thesis invalidated: 18:15 completed close 46,643 above the 46,470 retest level and the 17:45 wick high 46,537",-6.42,-6.98,-117.7,-14.42,85.58

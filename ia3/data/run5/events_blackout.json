@@ -1,0 +1,4 @@
+[
+ {"paris": "2026-12-09 15:45", "name": "BoC rate decision 2.75% fcst (HIGH for CAD; USD/JPY/gold spillover, 14:45 UTC)", "minutes_after": 10, "syms": ["USDJPY","EURUSD","GBPUSD","XAUUSD","CADJPY"]},
+ {"paris": "2026-12-09 20:00", "name": "FOMC statement + SEP/dot plot (19:00 UTC; HIGH, hike to 4.00-4.25% expected) and Warsh press conference 20:30: FLAT ALL before, no entries until 21:00", "minutes_after": 60, "flatten": "all"}
+]

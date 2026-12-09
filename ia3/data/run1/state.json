@@ -1,0 +1,16 @@
+{
+ "start": 1796660834.0623918,
+ "start_paris": "2026-12-07 17:27:14",
+ "cash": 86.80956062246337,
+ "realized": -13.190439377536615,
+ "positions": [],
+ "next_id": 6,
+ "last_check": 1796684062.7555914,
+ "n_closed": 5,
+ "locked": false,
+ "last_close": {
+  "sym": "SOL",
+  "ts": 1796682692.2836454,
+  "kind": "MANUAL"
+ }
+}

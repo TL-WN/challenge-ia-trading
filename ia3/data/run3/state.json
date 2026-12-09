@@ -1,0 +1,19 @@
+{
+ "start": 1796713738.016542,
+ "start_paris": "2026-12-08 08:08:58",
+ "cash": 85.5792764675423,
+ "realized": -14.4207235324577,
+ "positions": [],
+ "next_id": 3,
+ "last_check": 1796771246.5182085,
+ "n_closed": 2,
+ "locked": false,
+ "streak": 2,
+ "last_close": {
+  "sym": "BTC",
+  "side": "short",
+  "ts": 1796751117.4030945,
+  "kind": "MANUAL",
+  "net": -6.42
+ }
+}

@@ -1,0 +1,17 @@
+[
+ {
+  "paris": "2026-12-08 04:00",
+  "name": "China November trade balance (medium, AUD)",
+  "minutes_after": 5
+ },
+ {
+  "paris": "2026-12-08 04:30",
+  "name": "RBA rate decision (HIGH)",
+  "minutes_after": 10
+ },
+ {
+  "paris": "2026-12-08 05:30",
+  "name": "RBA Governor Bullock press conference (HIGH)",
+  "minutes_after": 10
+ }
+]

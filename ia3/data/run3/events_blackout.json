@@ -1,0 +1,5 @@
+[
+ {"paris": "2026-12-08 09:00", "name": "London open (first 15m bar settles; FX/gold only)", "minutes_after": 10, "syms": ["EURUSD","GBPUSD","USDJPY","AUDUSD","USDCAD","USDCHF","XAUUSD","AUDJPY","EURJPY","GBPJPY","NZDUSD","NZDJPY","CADJPY"]},
+ {"paris": "2026-12-08 14:30", "name": "US trade balance + productivity/ULC (final Q3) + Canada trade (MEDIUM, 08:30 ET)", "minutes_after": 10},
+ {"paris": "2026-12-08 19:00", "name": "US 10-year note auction (1:00 PM ET; TLT/indices/gold/USDJPY)", "minutes_after": 5, "syms": ["TLT","SPY","QQQ","IWM","DIA","GLD","XAUUSD","USDJPY"]}
+]

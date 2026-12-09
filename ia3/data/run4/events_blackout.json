@@ -1,0 +1,6 @@
+[
+ {"paris": "2026-12-09 02:00", "name": "RBNZ OCR decision + MPS (HIGH; 3.00% fcst vs 2.75%) NZD/AUD pairs", "minutes_after": 20, "syms": ["NZDUSD","NZDJPY","AUDUSD","AUDJPY"]},
+ {"paris": "2026-12-09 02:30", "name": "China CPI + PPI y/y (low/med; AUD/NZD/gold)", "minutes_after": 10, "syms": ["AUDUSD","AUDJPY","NZDUSD","NZDJPY","XAUUSD"]},
+ {"paris": "2026-12-09 03:00", "name": "RBNZ press conference (HIGH-ish; NZD/AUD pairs)", "minutes_after": 15, "syms": ["NZDUSD","NZDJPY","AUDUSD","AUDJPY"]},
+ {"paris": "2026-12-09 07:00", "name": "Japan prelim machine tool orders (low; JPY pairs) + EU pre-open liquidity shift", "minutes_after": 5, "syms": ["USDJPY","AUDJPY","EURJPY","GBPJPY","NZDJPY"]}
+]
