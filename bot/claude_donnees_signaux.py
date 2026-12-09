@@ -39,6 +39,10 @@ class Signal:
     atr_5m: float
     family: str
     filters: list = field(default_factory=list)  # [{name, passed, value, threshold}]
+    atr_15m: float | None = None          # tolérance d'entrée d'IA3 (0,5 × ATR15)
+    opposing: float | None = None         # niveau de swing 15 min en face, sur 3 h
+    opposing_type: str = "none"           # lid (rejeté ≥ 2 fois) / minor / none
+    opposing_is_range_edge: bool = False
 
     @property
     def id(self):
@@ -86,6 +90,35 @@ def range_3h(bars_5m):
     return (max(b.h for b in w), min(b.l for b in w)) if len(w) == 36 else None
 
 
+def swings(bars_15m, upto):
+    """Swings 15 min confirmés à `upto` : barre dont l'extrême dépasse les 2 voisines de chaque côté,
+    publiée à la clôture de la 2e voisine de droite. Renvoie [(prix, 'high'|'low')]."""
+    b = [x for x in bars_15m if x.ts_available <= upto and not x.filled]
+    out = []
+    for i in range(2, len(b) - 2):
+        nb = b[i - 2:i] + b[i + 1:i + 3]
+        if all(b[i].h > x.h for x in nb):
+            out.append((b[i].h, "high"))
+        if all(b[i].l < x.l for x in nb):
+            out.append((b[i].l, "low"))
+    return out
+
+
+def _opposing(sig, bars_5m, rng):
+    """Remplit atr_15m et opposing* (spec §2) : swing le plus proche en face sur 3 h."""
+    upto = sig.ts_signal
+    b15 = resample([b for b in bars_5m if b.ts_available <= upto], "15m")
+    sig.atr_15m = atr(b15)
+    sw = swings(b15[-16:], upto)  # 3 h + 4 voisines
+    kind, ahead = ("high", lambda p: p > sig.entry_ref) if sig.side == "long" else ("low", lambda p: p < sig.entry_ref)
+    lv = sorted((p for p, k in sw if k == kind and ahead(p)), key=lambda p: abs(p - sig.entry_ref))
+    if not lv:
+        return
+    sig.opposing, tol = lv[0], 0.5 * sig.atr_5m
+    sig.opposing_type = "lid" if sum(abs(p - lv[0]) <= tol for p in lv) >= 2 else "minor"
+    sig.opposing_is_range_edge = any(abs(lv[0] - e) <= tol for e in rng)
+
+
 def _f(name, passed, value, threshold):
     return {"name": name, "passed": bool(passed), "value": value, "threshold": threshold}
 
@@ -105,8 +138,9 @@ def fade_signal(bar15, bars_5m, family, min_width_atr=4.0):
     else:
         return None
     s = Signal(bar15.symbol, side, "fade", bar15.ts_available, bar15.c, stop, targets, a, family)
+    _opposing(s, bars_5m, rng)
     s.filters.append(_f("range_width", (hi - lo) / a >= min_width_atr, round((hi - lo) / a, 2), min_width_atr))
-    # ponytail: momentum_1h, range_open_session, macro_blackout, champs EMA/ADX/RSI à brancher (spec §2-3)
+    # ponytail: momentum_1h, range_open_session, macro_blackout, grade, EMA/ADX/RSI à brancher (spec §2-3)
     return s
 
 
@@ -124,11 +158,13 @@ def trend_signal(bar15, bars_5m, family, move_4h_pct, min_score=8.0, min_move=1.
         side, stop = "short", max(bar15.c + 2.5 * a, max(b.h for b in last30))
     else:
         return None
+    _opposing_later = (hi, lo)
     score = abs(move_4h_pct) / 100 * bar15.c / a
     s = Signal(bar15.symbol, side, "trend", bar15.ts_available, bar15.c, stop, [], a, family)
+    _opposing(s, bars_5m, _opposing_later)
     s.filters.append(_f("leader_valid", score >= min_score and abs(move_4h_pct) >= min_move,
                         {"score": round(score, 1), "move_4h_pct": move_4h_pct}, {"score": min_score, "move": min_move}))
-    # targets vides : pas de filtre R:R pour trend, sortie +1R puis trail (IA3). ponytail: stop_dist_max, session, atr_15m, grade, opposing à brancher
+    # targets vides : pas de filtre R:R pour trend, sortie +1R puis trail (IA3). ponytail: stop_dist_max, session, grade (formule IA3) à brancher
     return s
 
 
@@ -154,4 +190,8 @@ if __name__ == "__main__":
     one = [Bar("X", "1m", datetime(2026, 1, 1, 0, m), 1, 2 + m, 0.5, 1 + m, None if m == 3 else 1) for m in range(10)]
     r = resample(one, "5m")
     assert [b.c for b in r] == [5, 10] and r[0].v is None and r[1].v == 5 and r[1].h == 11
+    # swings : pic isolé confirmé 30 min après sa clôture, pas avant
+    sb = [Bar("X", "15m", datetime(2026, 1, 1, 0, 0) + timedelta(minutes=15 * i), 1, h, 0.5, 1) for i, h in enumerate([2, 3, 5, 3, 2])]
+    assert swings(sb, sb[-1].ts_available) == [(5, "high")] and swings(sb, sb[-2].ts_available) == []
+    assert s.atr_15m is not None and s.opposing_type in ("lid", "minor", "none")
     print("ok", s.id, round(s.stop, 5))
