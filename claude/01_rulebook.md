@@ -48,7 +48,7 @@ Chaque règle est écrite pour être codée sans interprétation. Les seuils mar
     - 2 % après −2R réalisés dans la journée.
 
     Taille = risque / perte nette estimée par unité (coûts du devis d'exécution). 1R est figé à l'acceptation.
-14. Levier ≤ 100:1 par position. Une position par famille (`crypto`, `usd`, `us_indices`) **[V : A = une par famille ; B = même `usd_sign` seulement]**. Risque ouvert total ≤ 15 %.
+14. Levier ≤ 100:1 par position. Une position par famille (`crypto`, `usd`, `us_indices`) **[V : A = une par famille ; B = même `usd_sign` seulement]**. Risque ouvert total ≤ 15 % **[V : 30 % total dont 15 % par idée corrélée, IA3]**.
 
 ## 6. Gestion
 15. Le stop gagne si stop et objectif sont dans la même observation. Un stop déplacé n'agit qu'à l'observation suivante.
@@ -58,7 +58,8 @@ Chaque règle est écrite pour être codée sans interprétation. Les seuils mar
 17. Fade : moitié au milieu du range (ou à +1R s'il arrive avant), stop du reste au prix d'entrée, reste à la borne opposée. Une clôture 15 min à plus de 1 × ATR hors du range invalide le trade, qui est fermé.
 
 ## 7. Freins
-18. 2 pertes d'affilée (R réalisé ≤ −0,5) → pas d'entrée pendant 30 min. Le compteur repasse à 0 sur un R ≥ +0,5. **[V]** compteur en % d'equity, à la manière d'IA3.
+18. Compteur de série commun (R-inchangé) : perte si R ≤ −0,5 → +1 ; R ≥ +0,5 → 0 ; entre les deux → inchangé. **[V]** à 2, blocage de 30 min (ma règle) ou plafond de taille à 10 % (IA3). **[V]** compteurs P (% d'equity) et R-casse.
+18 bis. Les freins de taille se combinent par le **minimum** des plafonds actifs ; un blocage (verrou, plancher, 4 pertes pleines, pause) passe avant toute réduction. Le cumul R du jour repart à 0 à minuit UTC.
 19. 4 pertes pleines (≤ −0,9R) dans la run → plus d'entrée.
 20. Objectif de run atteint, latent compris, sur une equity synchronisée → plus d'entrée, tout fermé à l'observation suivante.
 21. Dernière entrée 75 min avant la fin de la run.
