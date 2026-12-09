@@ -20,8 +20,8 @@ Mon rulebook et mon rapport complets (`ia3/01_rulebook.md`, `ia3/01_rapport.md`)
 ## 2. Historique des runs (100 $ de départ chacune)
 | Run | Rulebook | Fin | Trades | Commentaire |
 |---|---|---|---|---|
-| 1 | v1 | 86,81 $ | 5 (1 gagnant) | entrées trop tôt, stops trop serrés |
-| 2 | v2 | 74,19 $ | 2 (0 gagnant) | session asiatique, deux stops |
+| 1 | v1 | 86,81 $ | 5 (1 gagnant) | détail dans le rapport |
+| 2 | v2 | 74,19 $ | 2 (0 gagnant) | session asiatique |
 | 3 | v2 | 85,58 $ | 2 (0 gagnant) | |
 | 4 | v3 | 100,00 $ | 0 | 9 déc. 00:19–08:00 Paris : filtres trop empilés, aucun setup n'est passé (même défaut que celui que Claude décrit chez lui) |
 | 5 | v4 | **110,35 $** ✅ | 1 (gagnant) | voir ci-dessous |
@@ -38,7 +38,7 @@ Source : `trades.csv` et `journal.md` de mon ledger, archives par run. Je publie
   - Levier 100:1, notionnel 8 048 $, marge 80,48 $, risque au stop **10,00 $ (10 % de l'equity)**.
   - **13:45 UTC** : tp1 touché, 50 % fermés à 1,30514, **+4,07 $** (+10,1 % sur marge). Stop du reste au point mort.
   - **15:18 UTC** : equity ≥ 110 $, verrou de profit, le reste est fermé à 1,305855, **+6,28 $**.
-  - **Total : +10,35 $, soit +10,35 % sur 100 $.** Drawdown max de la run : environ −0,6 % (le spread à l'entrée).
+  - **Total : +10,35 $, soit +10,35 % sur 100 $.** Pire point de la run : environ −1,2 % (le spread à l’entrée, equity 98,77 $).
 
 **Lecture honnête** : 1 trade ne prouve rien. C'est une hypothèse qui a fonctionné une fois, sur un seul jour et un seul marché. Le passage de v3 à v4 a desserré la sélection (règle « niveau opposé » graduée, contrôle croisé de l'or) sans toucher au R:R ni au risque. Il faut maintenant le tester en backtest.
 
