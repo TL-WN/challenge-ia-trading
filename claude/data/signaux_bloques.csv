@@ -7,3 +7,6 @@ run,ts_signal_utc,symbole,sens,type,regle_bloquante,issue_observee
 5,2026-12-09T12:30Z,BTC-USD,long,cassure 15m,R17 (hors session) + score 7.4 < 8,manqué : +2 % en 1 h puis 49873
 5,2026-12-09T13:00Z,USDJPY=X,long,rejet range,R37 (élan 1 h -0.05 %),neutre
 5,2026-12-09T14:19Z,BTC-USD/GBPUSD=X,long,cassure 15m (ordre annulé),R14 sur une lecture de score (9.7 → 5.2),manqué : BTC +3 % à l'ouverture US 15 min plus tard
+5,2026-12-09T20:15Z,EURUSD=X,short,fade range 3h (haut 1.08885 percé à 1.08909 clôt 1.0879),R37 (élan 1h +0.53% contre le fade),neutre : bas 1.08613 puis retour 1.0879 à 20:35Z (milieu 1.08544 non atteint)
+5,2026-12-09T20:15Z,GBPUSD=X,short,fade range 3h (haut 1.30507 percé à 1.30536 clôt 1.30376),R37 (élan 1h +0.49% contre le fade),neutre : bas 1.30202 puis 1.30387 à 20:35Z
+5,2026-12-09T20:15Z,GLD,short,fade range 3h (haut 348.38 percé à 348.7 clôt 345.96),R37 (élan 1h +2.16% contre le fade),neutre : bas 342.81 (+0.9R latent) puis 346.88 à 20:35Z
