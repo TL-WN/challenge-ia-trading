@@ -1,0 +1,9 @@
+run,ts_signal_utc,symbole,sens,type,regle_bloquante,issue_observee
+3,2026-12-08T08:15Z,BTC-USD,long,cassure 15m,R5 (mèche à 47744 mais clôture 47386 sous 47700),évité : retombé à 47455
+3,2026-12-08T14:45Z,QQQ,long,cassure 15m,R5 (mèche 652.18 mais clôture 647.45 sous 650),évité : retombé à 647
+3,2026-12-08T16:00Z,ETH-USD,short,cassure 15m,R5 (mèche 1405.8 mais clôture 1414),évité : remonté à 1434
+5,2026-12-09T09:15Z,BTC-USD,short,rejet range,R37 (élan 1 h +0.5 %),aurait gagné ~0.3R au point suivant
+5,2026-12-09T10:15Z,BTC-USD,long,cassure 15m,R17 (hors session),neutre : cassure 49150 puis retour 48526
+5,2026-12-09T12:30Z,BTC-USD,long,cassure 15m,R17 (hors session) + score 7.4 < 8,manqué : +2 % en 1 h puis 49873
+5,2026-12-09T13:00Z,USDJPY=X,long,rejet range,R37 (élan 1 h -0.05 %),neutre
+5,2026-12-09T14:19Z,BTC-USD/GBPUSD=X,long,cassure 15m (ordre annulé),R14 sur une lecture de score (9.7 → 5.2),manqué : BTC +3 % à l'ouverture US 15 min plus tard

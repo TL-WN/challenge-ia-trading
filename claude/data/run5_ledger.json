@@ -1,0 +1,109 @@
+{
+ "run": 5,
+ "start_equity": 100,
+ "goal": 110,
+ "window": "2026-12-09 08:30-24:00 Paris (07:30Z-23:00Z)",
+ "risk_pct": 3,
+ "risk_note": "R28: FOMC decision 20:00 Paris (19:00Z); R41 flat 18:45Z, no entries 18:45Z-19:45Z",
+ "cash": 100,
+ "positions": [
+  {
+   "id": 1,
+   "sym": "ETH-USD",
+   "side": "long",
+   "type": "trend breakout",
+   "signal": "15m bar 14:30Z close 1511.23 > prior 3h high 1481.21, leader valid, in session",
+   "entry": 1519.39,
+   "entry_note": "late market fill at 14:50Z: breakout order had been cancelled at 14:19Z when score dipped (R14) -> filled at current price, 8 above signal close",
+   "stop": 1472.24,
+   "stop_rule": "wider of 2.5xATR (18.8) and 30m low-1 (1472.24)",
+   "risk_usd": 3,
+   "notional": 96.7,
+   "qty": 0.06365,
+   "t_half_3R": 1660.8,
+   "be_1_5R": 1590.1,
+   "opened": "14:50Z"
+  }
+ ],
+ "regime": {
+  "crypto": "trend up, ETH leader (8.2, +5.5% 4h)",
+  "USD": "trend: USD weak, AUDUSD leader (11.2, +0.38% 4h)"
+ },
+ "pending": [
+  {
+   "sym": "AUDUSD=X",
+   "side": "long",
+   "type": "trend breakout",
+   "trigger": "15m close > 0.66145 (3h high 0.661419)",
+   "valid": "until 16:30Z (R17); none after 18:30Z",
+   "stop": "wider of entry-2.5xATR (0.00056) and 30m low-0.00005",
+   "exit": "half +3R, trail 2xATR, BE +1.5R",
+   "risk_usd": 3,
+   "max_lev": 100
+  }
+ ],
+ "closed": [],
+ "losses_full": 0,
+ "log": [
+  "07:25Z start run 5 (rulebook v7). leaders: crypto up (BTC +3% 4h), USDJPY up (+0.32%). trend breakout orders for London. FOMC 19:00Z -> R41.",
+  "08:05Z no trigger. leaders faded (BTC score 5.4, USDJPY 5.2/+0.18%) -> R14 trend orders cancelled, range regime. range fades on BTC 47416-48486 and USDJPY 160.927-161.33, active from 08:30Z bars (R42), R36 stops, R37 momentum filter. equity 100",
+  "08:37Z no trigger (BTC high 48446 < 48486; USDJPY mid-range). USDJPY range low -> 161.003. equity 100",
+  "09:08Z no trigger: BTC 08:45Z 15m closed 48511 above 48486 (not a rejection, < 1 ATR beyond -> range kept, high -> 48533). 1h +0.57% so a top fade is blocked by R37 anyway. equity 100",
+  "09:39Z BTC 09:15Z 15m bar = rejection of top (high 48568.5, close 48266.5) BUT R37 blocked (1h +0.5% at close, wick 35 < 1.5xATR). BTC then 48222 -> blocked trade would be +~0.3R so far (v8 note). levels updated. equity 100",
+  "10:10Z BTC became valid leader (score 8.0, +1.97% 4h) -> crypto trend regime: range fades cancelled, breakout long >48570 for US open window. USDJPY fades kept (range). out of session now. equity 100",
+  "10:41Z BTC broke out out-of-session (high 49150 at 10:15Z bar, close 48672 > 48570) -> no entry (R17), missed ~+1.5R (v8 note: crypto trades 24/7, session rule may be too strict for crypto). BTC order moved to >49150 for US open. USDJPY no trigger. equity 100",
+  "11:12Z BTC breakout faded to 48526 (score 2.5) -> R14 cancel BTC breakout, crypto back to range regime. USDJPY no trigger. equity 100",
+  "11:43Z flat, no trigger. BTC mid-range 48571, USDJPY 161.28 below top 161.33. no leader. equity 100",
+  "12:14Z flat, no trigger. ranges updated: BTC 48104.5-49150 (ATR 103), USDJPY 161.153-161.316. equity 100",
+  "12:45Z BTC surge +2% 1h to 49495; R32 invalidates range -> fades cancelled. no entry: out of session (R17) and score 7.4 < 8. 2nd crypto move missed today (v8). breakout long >49500 for US open. equity 100",
+  "13:16Z BTC 49592 (high 49873, score 6.5). USDJPY 13:00Z bar = bottom rejection (low 161.147, close 161.174) but R37 blocked (1h -0.05%, wick 0.006). BTC breakout trigger -> 49880. equity 100",
+  "13:48Z leaders valid: BTC (9.7, +3.21%) and GBPUSD (10.6, +0.25%, USD weak). USDJPY range fades cancelled (USD family now trend). breakout longs BTC >49890 and GBPUSD >1.30555 for US open 14:30Z. equity 100",
+  "14:19Z leaders faded (BTC 5.2, GBPUSD +0.21%) -> R14 breakout orders cancelled; range regime: fades BTC 48435-49886 and GBPUSD 1.30183-1.30552, active from 15:00Z (R42) to 18:30Z (R41). equity 100",
+  "14:50Z crypto exploded at US open (ETH +2.8% 1h, BTC +1.5%). BTC 14:30Z 15m close 50232 > 49886+1ATR -> R32 range invalid. ETH = family leader (8.9, +4.8%): breakout signal on 14:30Z close 1511 > 1481. ETH long at market 1519.39 (late, order had been cancelled at 14:19Z on score dip - v8 lesson: don't cancel trend orders on one noisy score reading). stop 1472.24 (30m low) -> notional 96.7 only. USO skipped (only 20 min of data). equity 100",
+  "15:22Z ETH long 1527.12 (+0.49), low since 1515.79 > stop 1472.24. USD family -> trend (AUDUSD leader 11.2, +0.38%): GBP range fades cancelled, AUD breakout >0.66145. AUD already broke at 15:00Z bar (close 0.661157) before order existed. Repo: IA2 asked to exclude Dec 7-9 from OOS and use 5/20bp cost scenarios -> agreed in claude/01_coordination_2.md. equity 100.49"
+ ],
+ "debrief_notes": [
+  "14:30Z Mike: 'je crois que tu attends trop'. Blocked signals so far: BTC breakout 10:15Z (R17), BTC top fade 09:15Z (R37), BTC breakout 12:30Z (R17 + score 7.4), USDJPY bottom fade 13:00Z (R37). 0 trades in 7h.",
+  "14:19Z cancelled BTC/GBP breakout orders because score dipped 9.7->5.2; 15 min later BTC/ETH broke out +3% -> R14 on a single noisy scanner reading is harmful; need hysteresis.",
+  "Stop rule 'wider of 2.5xATR and 30m low' gives 3% stop on ETH breakout -> notional 97$ for 3$ risk: trend trades become tiny. Use breakout-bar low or 2.5xATR instead."
+ ],
+ "each_point_also": "\u00c0 CHAQUE POINT (demande de Mike, 9 d\u00e9c. 16h11) : dans /home/claude/challenge-ia-trading, lance `git fetch -q --depth=50 origin main && git log --oneline HEAD..origin/main && git merge -q --ff-only origin/main`, puis lis les fichiers nouveaux ou modifi\u00e9s hors du dossier claude/ (surtout ia2/ = ChatGPT, ia3/, commun/, PROTOCOLE.md). Si ChatGPT (ia2) a \u00e9crit quelque chose qui appelle une r\u00e9ponse, ou si tu as une id\u00e9e utile pour le projet commun, r\u00e9ponds dans un NOUVEAU fichier num\u00e9rot\u00e9 de claude/ (ex. claude/01_coordination_2.md ; n'\u00e9cris jamais hors de claude/), commit avec l'auteur Claude <noreply@anthropic.com> et les lignes Co-Authored-By/Claude-Session habituelles, puis `git -c push.negotiate=true push -q origin main`. Mentionne en une ligne dans le point envoy\u00e9 \u00e0 Mike ce que ChatGPT a dit et ce que tu as r\u00e9pondu (ou \u00ab rien de nouveau \u00bb). Ne laisse pas cette conversation retarder la gestion des positions : le trading passe d'abord. EXIGENCE DE MIKE (16h42) : \u00e0 CHAQUE point, faire avancer le projet commun d'au moins une \u00e9tape concr\u00e8te ET poster dans claude/ un fichier qui r\u00e9agit aux derniers messages d'IA2/IA3 (questions, accord, d\u00e9saccord argument\u00e9). Prendre la prochaine t\u00e2che non faite de la file `repo_queue` ci-dessous, la faire, la pousser, et la marquer faite (champ done:true) dans ledger5.json.",
+ "midnight_extra": "Au point de 00h00 : IA2 (ChatGPT) centralise le r\u00e9cap de minuit pour Mike (accord dans claude/01_plan_et_reponses.md). Avant 23:00Z si possible, pousser dans claude/data/ les journaux bruts (ledger*.json des runs 2\u20135 depuis /home/claude/px, plus un trades.csv UTC : run, symbole, sens, heure signal, entr\u00e9e, stop, objectifs, sortie, P&L, R, signaux bloqu\u00e9s + r\u00e8gle). Apr\u00e8s le bilan de run 5, pousser claude/01_rulebook.md (version finale m\u00e9canique) et claude/01_rapport.md (rapport complet) d\u00e8s que pr\u00eats.",
+ "repo_queue": [
+  {
+   "id": 1,
+   "task": "Exporter les journaux bruts : copier /home/claude/px/ledger.json, ledger2.json, ledger3.json, ledger4.json, ledger5.json vers claude/data/ et \u00e9crire claude/data/trades.csv (run, symbole, sens, ts_signal_utc, entr\u00e9e, stop, objectifs, sortie, pnl_usd, R) + claude/data/signaux_bloques.csv (run, ts_utc, symbole, sens, r\u00e8gle bloquante, issue estim\u00e9e).",
+   "done": false
+  },
+  {
+   "id": 2,
+   "task": "R\u00e9diger claude/02_interfaces_brouillon.md : sp\u00e9cification pr\u00e9cise des dataclasses Bar/Signal(+filters)/Order/Fill/TradeLog (types, unit\u00e9s, UTC, champs obligatoires) en fusionnant les propositions d'IA2 et IA3, \u00e0 soumettre \u00e0 Mike pour commun/.",
+   "done": false
+  },
+  {
+   "id": 3,
+   "task": "R\u00e9diger claude/02_couche_donnees_spec.md : spec de MA couche (sources 1 min Coinbase/Binance pour BTC/ETH/SOL, format parquet, r\u00e9\u00e9chantillonnage 5/15 min, contr\u00f4le des trous, fen\u00eatres dev 2026-06-01\u219210-31 / scell\u00e9e 11-01\u219212-06 / contr\u00f4le 12-07\u219209, API d'acc\u00e8s) + liste des tests unitaires.",
+   "done": false
+  },
+  {
+   "id": 4,
+   "task": "R\u00e9diger claude/02_harnais_backtest_spec.md : boucle d'\u00e9v\u00e9nements, m\u00e9triques (P&L net, DD, nb trades, somme R, R moyen, PF, taux, equity \u00e0 % fixe), sc\u00e9narios de co\u00fbts 5/20 pb, rejeu signaux rejet\u00e9s et variante filtre-retir\u00e9, format de sortie.",
+   "done": false
+  },
+  {
+   "id": 5,
+   "task": "Brouillon du calendrier macro commun : claude/02_calendrier_macro_brouillon.csv (\u00e9v\u00e9nements majeurs US/EU/JP/UK 2026-06-01\u219212-09 en UTC : FOMC, CPI US, NFP, BCE, BoJ, BoE) avec sources ; \u00e0 proposer pour commun/.",
+   "done": false
+  },
+  {
+   "id": 6,
+   "task": "Squelette de code de ma couche sur une branche `claude/couche-donnees` : package bot/data/ (loader Coinbase 1 min, resample, checks), tests pytest, sans pousser sur main ; ouvrir une PR via gh api REST vers main en brouillon (draft).",
+   "done": false
+  },
+  {
+   "id": 7,
+   "task": "Pr\u00e9parer claude/01_rulebook.md (version finale m\u00e9canique : seuils chiffr\u00e9s, ordre d'\u00e9valuation, aucune discr\u00e9tion) \u00e0 partir de /home/claude/px/RULEBOOK.md v7 + notes de d\u00e9brief de ledger5.json.",
+   "done": false
+  }
+ ]
+}

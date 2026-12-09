@@ -1,0 +1,100 @@
+{
+ "start_equity": 100,
+ "goal": 200,
+ "deadline": "2026-12-08T00:00+01:00",
+ "cash": 21.88,
+ "positions": [],
+ "reserve_notional": 0,
+ "reserve_plan": "BTC tonight after 22h (long on pullback ~46.8k or short on failure under 47k)",
+ "closed": [
+  {
+   "id": "1a",
+   "sym": "QQQ",
+   "side": "short",
+   "entry": 644.2,
+   "exit": 643.89,
+   "notional": 3000,
+   "pnl": 1.44,
+   "at": "17:24",
+   "note": "trim to spread risk"
+  },
+  {
+   "id": 1,
+   "sym": "QQQ",
+   "side": "short",
+   "entry": 644.2,
+   "exit": 645.0,
+   "notional": 5000,
+   "pnl": -6.21,
+   "at": "17:55 (16:55Z bar hi 645.51)",
+   "note": "trailed stop too tight, clipped by noise"
+  },
+  {
+   "id": 4,
+   "sym": "QQQ",
+   "side": "short",
+   "entry": 642.2,
+   "exit": 644.4,
+   "notional": 5000,
+   "pnl": -17.13,
+   "at": "19:15 (18:15Z bar hi 644.46)"
+  },
+  {
+   "id": 3,
+   "sym": "CL=F",
+   "side": "short",
+   "entry": 82.11,
+   "exit": 82.24,
+   "notional": 2000,
+   "pnl": -3.17,
+   "at": "19:24",
+   "note": "manual close, bounce off lows"
+  },
+  {
+   "id": 2,
+   "sym": "SI=F",
+   "side": "short",
+   "entry": 45.035,
+   "exit": 45.1,
+   "notional": 3000,
+   "pnl": -4.33,
+   "at": "19:20 (18:20Z bar hi 45.105; Yahoo futures ~10min delayed)"
+  },
+  {
+   "id": 5,
+   "sym": "BTC-USD",
+   "side": "long",
+   "entry": 48124,
+   "exit": 47642,
+   "notional": 3500,
+   "pnl": -35.06,
+   "at": "19:55",
+   "note": "failed breakout, manual close"
+  },
+  {
+   "id": 6,
+   "sym": "BTC-USD",
+   "side": "short",
+   "entry": 47400,
+   "exit": 47585,
+   "notional": 3500,
+   "pnl": -13.66,
+   "at": "22:31",
+   "note": "sell-stop filled 21:20Z bar (low 47316), failed breakdown, manual cut"
+  }
+ ],
+ "log": [
+  "17:50 equity 105.10 (QQQ +2.33, SI +1.33); trail stops; add CL short",
+  "18:20 QQQ stopped 645.00 (-6.21). SI -1.33 open, CL +0.97 open. equity 94.87. pending QQQ sell-stop 642.20",
+  "18:50 QQQ sell-stop filled 642.20. open: QQQ -2.10, SI +9.99, CL +3.41. equity 106.53. stops SI 45.10, CL 82.40, QQQ 644.40",
+  "19:24 QQQ stopped 644.40 (-17.13), CL closed 82.24 (-3.17). SI open +9.99, stop 45.00. BTC long 48124. equity 84.92",
+  "19:55 SI stopped 45.10 (-4.33), BTC long cut 47642 (-35.06). flat. equity 35.54. pending BTC sell-stop 47150",
+  "20:25 flat, equity 35.54. BTC low 47420, pending 47150 not hit. no change",
+  "20:55 flat, equity 35.54. QQQ pressing day low 641.6, SPY 6h low. added QQQ sell-stop 641.20 OCO",
+  "21:29 flat, equity 35.54. no trigger (QQQ low 641.39, BTC low 47483). added BTC buy-stop 48250 OCO",
+  "22:00 flat, equity 35.54. QQQ order expired untriggered (low 642.33). BTC range 47455-47760; bracket tightened 47900/47400",
+  "22:31 BTC short filled 47400, failed breakdown, cut 47585 (-13.66). flat. equity 21.88",
+  "23:02 flat, equity 21.88. BTC range 47456-47809, no setup"
+ ],
+ "pending": []
+}

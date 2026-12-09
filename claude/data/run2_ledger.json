@@ -1,0 +1,66 @@
+{
+ "run": 2,
+ "start_equity": 100,
+ "goal": 200,
+ "window": "2026-12-08 00:00-08:00 Paris (23:00Z-07:00Z)",
+ "cash": 94.66,
+ "positions": [],
+ "pending": [],
+ "watch": "USDJPY: Japan Q3 GDP 2nd est. at 00:50 Paris (23:50Z). Trade only after first full 15m bar post-release, per R5.",
+ "closed": [
+  {
+   "id": 1,
+   "sym": "BTC-USD",
+   "side": "long",
+   "entry": 48027,
+   "exit": 47677,
+   "notional": 820,
+   "pnl": -5.98,
+   "R": -1.0,
+   "at": "~00:45-00:55 Paris (Yahoo 5m gap 23:40-23:55Z; 00:00Z bar low 47385)",
+   "note": "stop hit, rules respected"
+  },
+  {
+   "id": 2,
+   "sym": "BTC-USD",
+   "side": "short",
+   "entry": 47114.6,
+   "exit": 47114.6,
+   "notional": 602,
+   "pnl": 0.0,
+   "R": 0.0,
+   "at": "04:35 Paris (03:35Z bar high 47131)",
+   "note": "stopped at breakeven; max +1.06R unrealized. Rulebook candidate: BE only after +1.5R or trail at 2xATR, BE at entry sits inside noise"
+  },
+  {
+   "id": 3,
+   "sym": "BTC-USD",
+   "side": "long",
+   "entry": 47521.8,
+   "exit": 47564,
+   "notional": 718,
+   "pnl": 0.64,
+   "R": 0.11,
+   "at": "08:00 Paris forced close"
+  }
+ ],
+ "log": [
+  "00:02 start. BTC 47506 (2h range 47316-47980), USDJPY 160.356 compressed. Futures lag 62 min -> excluded (R7).",
+  "00:32 BTC long filled 48027 (15m close). now 47918 (-1.86). short order cancelled OCO. USDJPY flat pre-GDP 23:50Z.",
+  "01:03 BTC long stopped 47677 (-5.98, -1R). Japan GDP: USDJPY -0.1% to 160.18, too small, no trade. pending short BTC on 15m close <47300. losses in a row: 1",
+  "01:34 BTC short filled 47114.6 on 15m close. stop 47556 (30m high+20), target 45790, pyramid 46452. now 47129.6 (-0.19). equity 93.83",
+  "02:05 short open 46796 (+4.07, +0.72R). max high since fill 47161 < stop. BE at 1R=46673, pyramid 46452. equity 98.09",
+  "02:37 short open 46766.5 (+4.45, +0.79R). range 46752-47041 since last. no change. equity 98.47",
+  "03:08 short open 46977 (+1.76, +0.31R). low 46745, no BE/pyramid. hold. equity 95.78",
+  "03:39 short open 47242 (-1.63, -0.29R). high 47432 < stop 47556. no 15m close >47316 yet (R9 not triggered). hold. equity 92.39",
+  "04:10 short +1R hit (low 46519.7): stop -> BE 47114.6. no R9 (02:30Z 15m close 47049<47316). now 46562 (+7.06). pyramid pending 46452. equity 101.08",
+  "04:41 short stopped at BE 47114.6 (0). pyramid not hit (low 46519.7). flat, equity 94.02. pending short on 15m close <46480",
+  "05:12 flat, equity 94.02. BTC 46940-47123 tight range, no trigger. pending short <46480 kept",
+  "05:43 flat, equity 94.02. BTC 47139, 30m 47036-47256, no trigger. pending short <46480 kept",
+  "06:14 short pending cancelled: thesis invalid (BTC/ETH +0.7% 4h, higher lows since 03:05Z). new pending long on 15m close >47450. flat, equity 94.02",
+  "06:45 flat, equity 94.02. BTC 47381, 15m closes 47312/47272/47361 < 47450, no trigger",
+  "07:16 long filled 47521.8 (15m close 05:45Z). stop 47148.8, target 48641. now 47487.6 (-0.52). equity 93.50",
+  "07:46 long open 47627.1 (+1.59, +0.28R). low since 47453.5 > stop. hold to 07:00Z close. equity 95.61",
+  "08:00 final: long closed 47564 (+0.64). equity 94.66"
+ ]
+}

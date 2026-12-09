@@ -1,0 +1,114 @@
+{
+ "run": 4,
+ "start_equity": 100,
+ "goal": 110,
+ "window": "2026-12-09 00:00-08:00 Paris (23:00Z-07:00Z)",
+ "risk_pct": 3,
+ "risk_note": "R28: FOMC decision day (Wed 20:00 Paris) -> risk halved to 3%",
+ "cash": 101.08,
+ "positions": [],
+ "regime": "range (R30/R33: no valid leader, crypto 4h moves < 1.5%)",
+ "range": {
+  "BTC-USD": {
+   "low": 47274.1,
+   "high": 47607.8,
+   "mid": 47440.9,
+   "atr": 81.8,
+   "amp_atr": 4.1
+  },
+  "AUDUSD=X": {
+   "low": 0.657635,
+   "high": 0.658415,
+   "mid": 0.658025,
+   "atr": 0.000108,
+   "amp_atr": 7.2
+  }
+ },
+ "pending": [],
+ "closed": [
+  {
+   "id": 2,
+   "sym": "AUDUSD=X",
+   "side": "long",
+   "type": "R31 fade",
+   "entry": 0.657808,
+   "exit": "half 0.658025 (00:50Z) + half 0.6584 (00:55Z)",
+   "pnl": 3.07,
+   "R": 1.29
+  },
+  {
+   "id": 1,
+   "sym": "BTC-USD",
+   "side": "long",
+   "type": "R31 fade",
+   "entry": 47283.6,
+   "exit": "half 47440.9 (00:10Z) + half 47600 (01:50Z)",
+   "pnl": 4.89,
+   "R": 1.63
+  },
+  {
+   "id": 3,
+   "sym": "BTC-USD",
+   "side": "long",
+   "type": "R31 fade",
+   "entry": 47076.7,
+   "exit": 46881.3,
+   "pnl": -3.0,
+   "R": -1.0,
+   "at": "03:25Z bar (low 46806)",
+   "note": "stopped, then BTC rallied to 47227"
+  },
+  {
+   "id": 4,
+   "sym": "USDJPY=X",
+   "side": "short",
+   "type": "R31 fade",
+   "entry": 160.975,
+   "exit": 161.002,
+   "pnl": -0.88,
+   "R": -1.0,
+   "at": "05:05Z bar (high 161.004)",
+   "note": "stop hit by 0.002 then 160.94"
+  },
+  {
+   "id": 5,
+   "sym": "BTC-USD",
+   "side": "short",
+   "type": "R31 fade",
+   "entry": 47440.9,
+   "exit": 47662.7,
+   "pnl": -3.0,
+   "R": -1.0,
+   "at": "filled 06:45Z (15m bar 06:30Z high 47628.7/CB 47631 > 47628, close 47440.9); stopped 06:50Z bar (high 47699)"
+  }
+ ],
+ "losses_full": 2,
+ "log": [
+  "23:12Z start run 4. no valid leader (R26) -> range regime (R30/R33). BTC 3h range 47274-47608 = 334 = 3.6xATR5m (94) < 4xATR -> R31 forbids a range trade for now. no order. risk 3% (R28, FOMC day).",
+  "23:13Z goal changed to +10% (110$) by Mike. R35 added.",
+  "23:43Z range regime confirmed (no leader). BTC 3h range 47274-47608 now 4.1xATR -> R31 fade orders both sides. AUDUSD range 0.65764-0.65842 (7.2xATR) -> fades both sides. invalidation R32: 15m close >1xATR outside range. equity 100",
+  "00:14Z BTC long fade filled 47283.6 (rejection of range low, Coinbase candles because Yahoo gap R15). T1 47440.9 hit 00:10Z: half closed +1.62, stop BE. remaining half 47388 (+1.08). AUD no trigger (gap unverifiable). equity 102.70",
+  "00:46Z AUDUSD long fade filled 0.657808 (stop 0.657495, notional capped 5000 -> risk 2.38). BTC half running 47548 (+2.73), low since 47323.7 > BE. scanner BTC 'trend 11.2' is an artifact of Yahoo gap (Coinbase: flat vs 4h ago) -> stay range regime. equity 105.01",
+  "01:17Z AUDUSD fade: T1 hit 00:50Z (+0.82), T2 0.6584 hit 00:55Z (+2.25) -> +3.07 (+1.29R). AUD now breaking range up (0.65872) -> no new AUD fade (R32 pending 15m close). BTC half 47492 (+2.15), low since 47303 > BE. equity 106.84",
+  "01:48Z BTC half 47523 (+2.48), low since 47330.9 > BE, T2 47600 not hit. AUD range invalidated (R32: 15m close 0.658718 > high+1ATR) but 4h +0.16% < 0.25% -> no trend trade. USD family free -> USDJPY fades on 3h range 160.681-160.945 (5.5xATR). equity 107.17",
+  "02:19Z BTC rest closed at T2 47600 in 01:50Z bar (+3.27) -> BTC trade +4.89 (+1.63R). USDJPY: 02:00Z 15m close 160.977 above old high, not a rejection, not >1ATR -> range updated 160.705-160.98, orders moved. flat. equity 107.96",
+  "02:50Z flat, equity 107.96. USDJPY no trigger (02:15Z high = 160.98, not above). BTC fell to 46969 (CB) -> new 3h range 46969-47800 (5.7xATR) -> BTC fades both sides. USDJPY range low updated 160.721",
+  "03:21Z BTC long fade #2 filled 47076.7, stop 46881.3, T1 47385, T2 47780. now 47073 (-0.06). USDJPY no trigger (low 160.77). equity 107.90",
+  "03:52Z BTC long #2 stopped 46881.3 at 03:25Z (-3.00, -1R), then rally 47227. no re-entry (low 46829 did not pierce new range low 46806). new BTC fades on 46806-47800. USDJPY no trigger. equity 104.96",
+  "04:23Z flat, equity 104.96. no trigger (BTC 47326 mid-range, USDJPY 160.94 near top 160.98). USDJPY range low -> 160.77. AUDUSD 4h +0.23% < 0.25% -> no leader",
+  "04:54Z USDJPY short fade filled 160.975, stop 161.002 (risk 0.88 at 50x cap), T1 160.875, T2 160.77. max high since 160.986. now 160.984 (-0.29). BTC 47527 mid-upper range, no trigger. equity 104.67",
+  "05:25Z USDJPY short stopped 161.002 at 05:05Z (high 161.004) (-0.88, -1R), then 160.94. 2 losses in a row -> R8: no entries until next point, BTC orders cancelled. equity 104.08",
+  "05:56Z R8 pause over. no leader. last-window range fades (valid to 06:30Z bar): BTC short @ rejection 47628, AUDUSD long @ rejection 0.658762 (USD family; USDJPY skipped, broke up to 161.09). equity 104.08",
+  "06:27Z no trigger (BTC 15m highs 47579/47625 < 47628; AUD lows 0.658892/0.658848 > 0.658762). last valid bar = 06:30Z. flat, equity 104.08",
+  "07:00Z final. BTC short fade #3 filled 47440.9 then stopped 47662.7 (-3.00). equity 101.08. {'equity': 101.08, 'trades': 5, 'wins': 2, 'sumR': -0.08, 'avgR': -0.016, 'pnl_usd': 1.08}"
+ ],
+ "goal_note": "Changed by Mike at 00:13 Paris: target +10% (110$) instead of x2. Scheduled prompts mentioning 200$ are superseded by this field.",
+ "final": {
+  "equity": 101.08,
+  "trades": 5,
+  "wins": 2,
+  "sumR": -0.08,
+  "avgR": -0.016,
+  "pnl_usd": 1.08
+ }
+}

@@ -1,0 +1,19 @@
+run,id,symbole,sens,type,ts_signal_utc,entree,stop,objectifs,sortie,pnl_usd,R,note
+1,1a,QQQ,short,discretionnaire,2026-12-07T16:20Z,644.20,,,643.89 (allègement),1.44,,levier 80:1 ; pas de R défini (règle de risque absente en v0)
+1,1,QQQ,short,discretionnaire,2026-12-07T16:20Z,644.20,645.00,636.00,645.00 (stop 15:55Z),-6.21,,
+1,2,SI=F,short,discretionnaire,2026-12-07T16:24Z,45.035,45.10,44.10,45.10 (stop),-4.33,,futures Yahoo 10 min de retard
+1,3,CL=F,short,discretionnaire,2026-12-07T16:50Z,82.11,82.40,81.00,82.24 (manuel),-3.17,,
+1,4,QQQ,short,cassure,2026-12-07T17:30Z,642.20,644.40,636.00,644.40 (stop 18:15Z),-17.13,,
+1,5,BTC-USD,long,cassure,2026-12-07T18:24Z,48124,47450,49600,47642 (manuel),-35.06,,
+1,6,BTC-USD,short,cassure,2026-12-07T21:20Z,47400,47750,46300,47585 (manuel),-13.66,,
+2,1,BTC-USD,long,cassure 15m,2026-12-07T23:15Z,48027,47677,49077,47677 (stop),-5.98,-1.0,
+2,2,BTC-USD,short,cassure 15m,2026-12-08T00:15Z,47114.6,47556,45790,47114.6 (point mort 03:35Z),0.00,0.0,max +1.25R
+2,3,BTC-USD,long,cassure 15m,2026-12-08T05:45Z,47521.8,47148.8,48641,47564 (fin de run),0.64,0.11,
+3,1,BTC-USD,long,cassure 15m,2026-12-08T08:45Z,47780.5,47343.4,49091.5,47343.4 (stop 10:40Z),-6.00,-1.0,mèche de 45 $ puis 47785
+3,2,IWM,long,cassure 15m,2026-12-08T20:15Z,270.73,270.37,271.81,270.37 (stop 20:50Z),-5.64,-1.0,
+4,1,BTC-USD,long,rejet range,2026-12-08T23:45Z,47283.6,47242.6,47440.9 / 47600,½ 47440.9 + ½ 47600,4.89,1.63,données Coinbase (trou Yahoo)
+4,2,AUDUSD=X,long,rejet range,2026-12-09T00:30Z,0.657808,0.657495,0.658025 / 0.6584,½ 0.658025 + ½ 0.6584,3.07,1.29,risque plafonné à 2.38 $ (levier 50:1)
+4,3,BTC-USD,long,rejet range,2026-12-09T03:00Z,47076.7,46881.3,47385 / 47780,46881.3 (stop 03:25Z),-3.00,-1.0,
+4,4,USDJPY=X,short,rejet range,2026-12-09T04:15Z,160.975,161.002,160.875 / 160.77,161.002 (stop 05:05Z),-0.88,-1.0,stop pris de 0.002
+4,5,BTC-USD,short,rejet range,2026-12-09T06:30Z,47440.9,47662.7,47217 / 46830,47662.7 (stop 06:50Z),-3.00,-1.0,dernière bougie autorisée
+5,1,ETH-USD,long,cassure 15m,2026-12-09T14:30Z,1519.39,1472.24,1660.8 (½ à +3R),en cours,,,entrée tardive au marché 14:50Z (ordre annulé à 14:19Z sur une lecture de score)
