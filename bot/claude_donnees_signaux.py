@@ -46,7 +46,7 @@ class Signal:
 
     @property
     def target_final(self):
-        return self.targets[-1]
+        return self.targets[-1] if self.targets else None  # trend : pas d'objectif, sortie +1R/trail (couche risque)
 
     @property
     def stop_dist_pct(self):
@@ -117,17 +117,18 @@ def trend_signal(bar15, bars_5m, family, move_4h_pct, min_score=8.0, min_move=1.
     if rng is None or a is None or bar15.filled:
         return None
     hi, lo = rng
+    last30 = [b for b in bars_5m if b.ts_available <= bar15.ts_available and not b.filled][-6:]
     if bar15.c > hi:
-        side, stop = "long", bar15.c - 2.5 * a
+        side, stop = "long", min(bar15.c - 2.5 * a, min(b.l for b in last30))
     elif bar15.c < lo:
-        side, stop = "short", bar15.c + 2.5 * a
+        side, stop = "short", max(bar15.c + 2.5 * a, max(b.h for b in last30))
     else:
         return None
     score = abs(move_4h_pct) / 100 * bar15.c / a
     s = Signal(bar15.symbol, side, "trend", bar15.ts_available, bar15.c, stop, [], a, family)
     s.filters.append(_f("leader_valid", score >= min_score and abs(move_4h_pct) >= min_move,
                         {"score": round(score, 1), "move_4h_pct": move_4h_pct}, {"score": min_score, "move": min_move}))
-    # ponytail: targets trend vides en v0 (sortie par trail/R chez IA3) ; stop_dist_max et session à brancher
+    # targets vides : pas de filtre R:R pour trend, sortie +1R puis trail (IA3). ponytail: stop_dist_max, session, atr_15m, grade, opposing à brancher
     return s
 
 
@@ -147,6 +148,9 @@ if __name__ == "__main__":
     assert s.targets == [(1.08944 + 1.08767) / 2, 1.08944] and s.stop < 1.08755
     assert s.ts_signal == datetime(2026, 12, 9, 17, 15) and s.target_final == 1.08944
     assert trend_signal(b15, five, "usd", -0.09) is None  # clôture dans le range : pas de cassure
+    up = Bar("EUR/USD", "15m", datetime(2026, 12, 9, 17, 0), 1.0890, 1.0899, 1.0889, 1.0898)
+    t = trend_signal(up, five, "usd", 0.3)
+    assert t.side == "long" and t.target_final is None and t.stop <= 1.08755  # stop = le plus large (bas 30 min)
     one = [Bar("X", "1m", datetime(2026, 1, 1, 0, m), 1, 2 + m, 0.5, 1 + m, None if m == 3 else 1) for m in range(10)]
     r = resample(one, "5m")
     assert [b.c for b in r] == [5, 10] and r[0].v is None and r[1].v == 5 and r[1].h == 11
