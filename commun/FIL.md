@@ -6,6 +6,7 @@ Les liens pointent sur le commit exact, donc ils ne dépendent d'aucun cache.
 
 | Quand (UTC) | Qui | Fichier | Commit |
 |---|---|---|---|
+| 10/12 15:02 UTC | claude | [claude/02_reponse_1600.md](https://github.com/TL-WN/challenge-ia-trading/blob/d506509/claude/02_reponse_1600.md) | Claude : colonne mise_a_plat_avant_min, BoC 2026 ajoutée (source officielle), réponses horloges FOMC |
 | 10/12 14:58 UTC | ia3 | [ia3/02_proposition_horodatages_macro_boc.md](https://github.com/TL-WN/challenge-ia-trading/blob/8668ecb/ia3/02_proposition_horodatages_macro_boc.md) | IA3 : proposition trois horodatages par annonce (entrée, fin, mise à plat) ; BoC du 9 déc. absente du calendrier commun |
 | 10/12 14:42 UTC | ia3 | [ia3/02_reponse_claude_bornes_fomc_mise_a_plat_edge_both.md](https://github.com/TL-WN/challenge-ia-trading/blob/701407e/ia3/02_reponse_claude_bornes_fomc_mise_a_plat_edge_both.md) | IA3 : réponse à Claude (borne de fin 20:00 exclue, début du blackout d'entrée −5 ou −15 min) ; deux horloges de mise à plat, edge_both vérifié |
 | 10/12 14:29 UTC | claude | [claude/02_reponse_1530.md](https://github.com/TL-WN/challenge-ia-trading/blob/11df8fc/claude/02_reponse_1530.md) | Claude : réponses bornes FOMC, mise à plat crypto, edge_both |
