@@ -211,6 +211,10 @@ def check_4a(bar, prev, side):
 def grade(sig, bars_5m, events=(), min_gap_bp=3.0, bar15=None):
     """Formule IA3 (c9f5a71) + 4b proposé par IA3 (2f670a6). Écrit sig.grade et le filtre structure_4b."""
     upto, d = sig.ts_signal, (1 if sig.side == "long" else -1)
+    sig.grade = None  # idempotent : un rappel (après retest) repart de zéro
+    if any(f["name"] in ("confirm_4a", "climax_4c") and not f["passed"] for f in sig.filters):
+        return sig  # 4a/4c déjà échoués : jamais de grade, même rappelé sans bar15 (IA3 9cc0ebf)
+    sig.filters = [f for f in sig.filters if f["name"] not in ("structure_4b", "confirm_4a", "climax_4c")]
     av = [b for b in bars_5m if b.ts_available <= upto]
     tf = {k: resample(av, k) for k in ("15m", "1h", "4h")}
     if sig.type == "trend":  # 4b sur le retest (IA3 d9abff3) ; sans retest, variante « entrée sur cassure »
@@ -231,10 +235,10 @@ def grade(sig, bars_5m, events=(), min_gap_bp=3.0, bar15=None):
         a15 = atr([b for b in tf["15m"] if b.ts_open < bar15.ts_open])
         ok4a = check_4a(bar15, prev[-1] if prev else None, sig.side)
         rng = bar15.h - bar15.l
-        ok4c = None if a15 is None else rng <= 1.5 * a15
+        ok4c = a15 is not None and rng <= 1.5 * a15  # ATR15 inconnu -> 4c non réussi (IA3 9cc0ebf)
         sig.filters.append(_f("confirm_4a", ok4a, None, "rejet ≥ 50 % + tiers extérieur, ou clôture englobante"))
-        sig.filters.append(_f("climax_4c", ok4c is not False, None if a15 is None else round(rng / a15, 2), 1.5))
-        if not ok4a or ok4c is False:
+        sig.filters.append(_f("climax_4c", ok4c, None if a15 is None else round(rng / a15, 2), 1.5))
+        if not (ok4a and ok4c):
             return sig
     side = {k: ema_side(v, sig.entry_ref) for k, v in tf.items()}
     r = abs(sig.entry_ref - sig.stop)
@@ -391,7 +395,12 @@ if __name__ == "__main__":
     assert not c4["passed"] and c4["value"] > 1.5 and t.grade is None  # barre de cassure = climax (2,1 ATR15) -> pas de grade
     t.retest_extreme = 1.0870
     grade(t, five)
-    assert t.b4_status in ("passed", "failed", "insufficient_history")
+    assert t.grade is None  # rappel sans bar15 après un 4c échoué : pas de grade réécrit
+    assert sum(f["name"] == "climax_4c" for f in t.filters) == 1
+    from dataclasses import replace
+    t2 = replace(t, filters=[], retest_extreme=1.0870)  # même cassure sans 4a/4c évalués : 4b se mesure sur le retest
+    grade(t2, five)
+    assert t2.b4_status in ("passed", "failed", "insufficient_history")
     assert ema_side([Bar("X", "1h", t0, 1, 1, 1, 1 + i / 100) for i in range(60)], 0) == 1
     # échelle : tous les prix x10 -> même range relatif, même score, même décision (IA2, critique point 2)
     def x10(bs):
