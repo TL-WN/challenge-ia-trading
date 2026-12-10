@@ -253,6 +253,38 @@ def trend_signal(bar15, bars_5m, family, move_4h_pct=None, min_score=8.0, min_mo
     return s
 
 
+def minute_grid(bars_1m, start, end):
+    """État de chaque minute de [start, end[ : real / filled / absent. Ma couche ne crée jamais de barre :
+    une minute que la source n'a pas livrée reste absente (IA3 a4dfb35, 149d149)."""
+    have = {b.ts_open: ("filled" if b.filled else "real") for b in bars_1m}
+    n = int((end - start).total_seconds() // 60)
+    return {start + timedelta(minutes=i): have.get(start + timedelta(minutes=i), "absent") for i in range(n)}
+
+
+def ia2_breakout(bars_1m, t, family):
+    """Cassure d'IA2 (ia2/01_rulebook.md §A2), à l'identique. `t` = heure de clôture de la minute de décision.
+    Exige les 121 clôtures réelles de t-120 à t ; range = 61 clôtures de t-70 à t-10 ; long si min(C, C5) > H,
+    stop = plus bas de t-10 à t, cible = C + (H - L) ; short en miroir. Coûts et seuil de ratio : couche risque."""
+    by = {b.ts_available: b for b in bars_1m if not b.filled}
+    need = [t - timedelta(minutes=k) for k in range(120, -1, -1)]
+    if any(x not in by for x in need):
+        return None  # insufficient_history
+    rng = [by[t - timedelta(minutes=k)] for k in range(70, 9, -1)]
+    last = [by[t - timedelta(minutes=k)] for k in range(10, -1, -1)]
+    H, L = max(b.h for b in rng), min(b.l for b in rng)
+    C, C5 = by[t].c, by[t - timedelta(minutes=5)].c
+    if min(C, C5) > H:
+        side, stop, tgt = "long", min(b.l for b in last), C + (H - L)
+    elif max(C, C5) < L:
+        side, stop, tgt = "short", max(b.h for b in last), C - (H - L)
+    else:
+        return None
+    s = Signal(by[t].symbol, side, "ia2_breakout", t, C, stop, [tgt], atr([b for b in bars_1m if b.ts_available <= t]) or 0.0, family)
+    ok = (stop < C < tgt) if side == "long" else (tgt < C < stop)
+    s.filters.append(_f("levels_valid", ok, {"stop": stop, "target": tgt}, "stop et cible du bon côté, sans égalité"))
+    return s
+
+
 if __name__ == "__main__":
     # Cas réel run 5 : EURUSD 15 min 17:00Z perce le bas 3 h (1.08767) et clôture dedans -> fade long.
     t0 = datetime(2026, 12, 9, 13, 55)
@@ -306,4 +338,17 @@ if __name__ == "__main__":
     assert s10.status == s.status and abs(s10.stop - s.stop * 10) < 1e-9
     # mouvement 4 h depuis les barres : historique de 3 h seulement -> None, pas de signal inventé
     assert move_4h(five, up.ts_available) is None and trend_signal(up, five, "usd") is None
+    # ia2_breakout : 121 minutes, range 60.00-60.10 de t-70 à t-10, puis cassure tenue 5 min
+    m0 = datetime(2026, 12, 9, 10, 0)
+    ones = []
+    for i in range(121):
+        px = 60.05 if i < 113 else 60.20 + (i - 113) * 0.01
+        ones.append(Bar("SOL/USD", "1m", m0 + timedelta(minutes=i), px, max(px, 60.10 if i == 60 else px) + 0.0, min(px, 60.00 if i == 70 else px), px))
+    tt = ones[-1].ts_available
+    br = ia2_breakout(ones, tt, "crypto")
+    assert br and br.side == "long" and br.status == "emitted" and br.stop == min(b.l for b in ones[-11:])
+    assert abs(br.target_final - (br.entry_ref + 0.10)) < 1e-9
+    assert ia2_breakout(ones[:60] + ones[61:], tt, "crypto") is None  # une minute absente -> rien
+    g = minute_grid(ones[:60] + ones[61:], m0, m0 + timedelta(minutes=121))
+    assert g[m0 + timedelta(minutes=60)] == "absent" and g[m0] == "real" and len(g) == 121
     print("ok", s.id, round(s.stop, 5))
