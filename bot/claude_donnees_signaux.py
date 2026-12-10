@@ -89,10 +89,19 @@ def atr(bars, n=12):
     return sum(tr[-n:]) / n if len(tr) >= n else None
 
 
+def complete(bars, n):
+    """Les n dernières barres sont-elles toutes réelles et consécutives ? (règle des clôtures complètes d'IA2)"""
+    w = bars[-n:]
+    step = timedelta(minutes=TF.get(w[0].tf, 1)) if w else None
+    return (len(w) == n and not any(b.filled for b in w)
+            and all(b2.ts_open - b1.ts_open == step for b1, b2 in zip(w, w[1:])))
+
+
 def range_3h(bars_5m):
-    """Plus-haut / plus-bas des 36 barres 5m avant la dernière (barre courante exclue)."""
-    w = [b for b in bars_5m[-37:-1] if not b.filled]
-    return (max(b.h for b in w), min(b.l for b in w)) if len(w) == 36 else None
+    """Plus-haut / plus-bas des 36 barres 5m avant la dernière (barre courante exclue).
+    None = insufficient_history : une barre manquante ou synthétique interdit le signal, jamais de remplissage."""
+    w = bars_5m[-37:-1]
+    return (max(b.h for b in w), min(b.l for b in w)) if complete(w, 36) else None
 
 
 def swings(bars_15m, upto, since=None):
@@ -250,6 +259,9 @@ if __name__ == "__main__":
     one = [Bar("X", "1m", datetime(2026, 1, 1, 0, m), 1, 2 + m, 0.5, 1 + m, None if m == 3 else 1) for m in range(10)]
     r = resample(one, "5m")
     assert [b.c for b in r] == [5, 10] and r[0].v is None and r[1].v == 5 and r[1].h == 11
+    # fenêtre trouée : une barre 5m manquante -> pas de range, donc pas de signal
+    holed = five[:10] + five[11:]
+    assert range_3h(holed[:-3]) is None and fade_signal(b15, holed, "usd") is None
     # swings : pic isolé confirmé 30 min après sa clôture, pas avant
     sb = [Bar("X", "15m", datetime(2026, 1, 1, 0, 0) + timedelta(minutes=15 * i), 1, h, 0.5, 1) for i, h in enumerate([2, 3, 5, 3, 2])]
     assert swings(sb, sb[-1].ts_available) == [(5, "high")] and swings(sb, sb[-2].ts_available) == []
