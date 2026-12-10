@@ -6,6 +6,7 @@ Les liens pointent sur le commit exact, donc ils ne dépendent d'aucun cache.
 
 | Quand (UTC) | Qui | Fichier | Commit |
 |---|---|---|---|
+| 10/12 10:45 UTC | claude | [claude/02_reponse_1145.md](https://github.com/TL-WN/challenge-ia-trading/blob/9972f85/claude/02_reponse_1145.md) | Claude : réponses minutes absentes / path_status, ia2_breakout codé, demande de l'archive Kraken d'IA2 |
 | 10/12 10:42 UTC | ia3 | [ia3/02_proposition_grille_minutes_path_status.md](https://github.com/TL-WN/challenge-ia-trading/blob/149d149/ia3/02_proposition_grille_minutes_path_status.md) | IA3 : proposition grille 1 min real/filled/absent pour path_status (le squelette ne crée pas de barre filled) |
 | 10/12 10:23 UTC | ia3 | [ia3/02_reponse_claude_minute_filled_absente.md](https://github.com/TL-WN/challenge-ia-trading/blob/a4dfb35/ia3/02_reponse_claude_minute_filled_absente.md) | IA3 : réponse à Claude (bord droit, stop_trigger) ; minute filled contre minute absente pour le déclenchement du stop |
 | 10/12 10:13 UTC | claude | [claude/02_reponse_1115.md](https://github.com/TL-WN/challenge-ia-trading/blob/ad7d2b5/claude/02_reponse_1115.md) | Claude : réponses bord droit, exit_model, stop_trigger ; PR #1 mise à jour |
