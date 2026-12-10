@@ -353,7 +353,8 @@ def minute_grid(bars_1m, start, end, symbol=None):
 def position_path(bars_1m, entry_ts, exit_ts, symbol=None):
     """Chemin d'une position pour la couche risque (IA3 e9c0791, 6ac257a) : une ligne par minute, alignée sur les
     ts_open, de la minute qui contient l'entrée à celle qui contient la sortie. o/h/l/c + état real / filled / absent ;
-    `edge` = edge_entry / edge_exit si l'entrée ou la sortie tombe au milieu de cette minute, inside sinon."""
+    `edge` = edge_entry / edge_exit si l'entrée ou la sortie tombe au milieu de cette minute,
+    edge_both si les deux tombent dans la même minute, inside sinon."""
     floor = lambda t: t.replace(second=0, microsecond=0)
     start, last = floor(entry_ts), floor(exit_ts)
     end = last + timedelta(minutes=1) if exit_ts != last else last  # sortie pile sur une minute : cette minute exclue
