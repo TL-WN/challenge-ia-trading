@@ -97,11 +97,13 @@ def complete(bars, n):
             and all(b2.ts_open - b1.ts_open == step for b1, b2 in zip(w, w[1:])))
 
 
-def range_3h(bars_5m):
-    """Plus-haut / plus-bas des 36 barres 5m avant la dernière (barre courante exclue).
-    None = insufficient_history : une barre manquante ou synthétique interdit le signal, jamais de remplissage."""
-    w = bars_5m[-37:-1]
-    return (max(b.h for b in w), min(b.l for b in w)) if complete(w, 36) else None
+def range_3h(bars_5m, end):
+    """Plus-haut / plus-bas des 36 barres 5m qui se terminent exactement à `end` (ouverture de la barre 15 min).
+    None = insufficient_history : barre manquante ou synthétique, y compris au bord droit (IA3 7eb01ca)."""
+    w = [b for b in bars_5m if b.ts_available <= end][-36:]
+    if not w or w[-1].ts_available != end or not complete(w, 36):
+        return None
+    return max(b.h for b in w), min(b.l for b in w)
 
 
 def swings(bars_15m, upto, since=None):
@@ -192,7 +194,7 @@ def _f(name, passed, value, threshold):
 
 def fade_signal(bar15, bars_5m, family, min_width_atr=4.0, events=()):
     """Barre 15 min qui perce la borne 3 h et clôture dedans -> fade. None si pas de setup."""
-    rng, a = range_3h([b for b in bars_5m if b.ts_available <= bar15.ts_open]), atr(
+    rng, a = range_3h(bars_5m, bar15.ts_open), atr(
         [b for b in bars_5m if b.ts_available <= bar15.ts_available])
     if rng is None or a is None or bar15.filled:
         return None
@@ -212,9 +214,18 @@ def fade_signal(bar15, bars_5m, family, min_width_atr=4.0, events=()):
     return s
 
 
-def trend_signal(bar15, bars_5m, family, move_4h_pct, min_score=8.0, min_move=1.5, events=()):
-    """Clôture 15 min au-delà du plus-haut / plus-bas 3 h -> cassure."""
-    rng = range_3h([b for b in bars_5m if b.ts_available <= bar15.ts_open])
+def move_4h(bars_5m, upto):
+    """Variation 4 h en prix : close de la dernière barre dispo à `upto` moins close de la barre finie 4 h avant.
+    None si l'une des deux barres manque (pas d'interpolation)."""
+    av = {b.ts_available: b for b in bars_5m if not b.filled}
+    now, past = av.get(upto), av.get(upto - timedelta(hours=4))
+    return None if now is None or past is None else now.c - past.c
+
+
+def trend_signal(bar15, bars_5m, family, move_4h_pct=None, min_score=8.0, min_move=1.5, events=()):
+    """Clôture 15 min au-delà du plus-haut / plus-bas 3 h -> cassure.
+    score = |Δprix 4 h| / ATR5m (les deux en prix : invariant à l'échelle). move_4h_pct=None -> calculé depuis les barres."""
+    rng = range_3h(bars_5m, bar15.ts_open)
     a = atr([b for b in bars_5m if b.ts_available <= bar15.ts_available])
     if rng is None or a is None or bar15.filled:
         return None
@@ -227,6 +238,11 @@ def trend_signal(bar15, bars_5m, family, move_4h_pct, min_score=8.0, min_move=1.
     else:
         return None
     _opposing_later = (hi, lo)
+    if move_4h_pct is None:
+        d4 = move_4h(bars_5m, bar15.ts_available)
+        if d4 is None:
+            return None  # insufficient_history : pas de mouvement 4 h mesurable
+        move_4h_pct = d4 / (bar15.c - d4) * 100
     score = abs(move_4h_pct) / 100 * bar15.c / a
     s = Signal(bar15.symbol, side, "trend", bar15.ts_available, bar15.c, stop, [], a, family)
     _opposing(s, bars_5m, _opposing_later)
@@ -260,8 +276,16 @@ if __name__ == "__main__":
     r = resample(one, "5m")
     assert [b.c for b in r] == [5, 10] and r[0].v is None and r[1].v == 5 and r[1].h == 11
     # fenêtre trouée : une barre 5m manquante -> pas de range, donc pas de signal
+    end = b15.ts_open
     holed = five[:10] + five[11:]
-    assert range_3h(holed[:-3]) is None and fade_signal(b15, holed, "usd") is None
+    assert range_3h(holed, end) is None and fade_signal(b15, holed, "usd") is None
+    # bord droit (cas d'IA3) : la barre 16:55 absente, synthétique, ou plus basse -> pas de fade
+    edge = [b for b in five if b.ts_open != datetime(2026, 12, 9, 16, 55)]
+    assert range_3h(edge, end) is None and fade_signal(b15, edge, "usd") is None
+    syn = [Bar(b.symbol, b.tf, b.ts_open, b.o, b.h, b.l, b.c, b.v, b.ts_open == datetime(2026, 12, 9, 16, 55)) for b in five]
+    assert range_3h(syn, end) is None
+    low = [Bar(b.symbol, b.tf, b.ts_open, b.o, b.h, 1.08700 if b.ts_open == datetime(2026, 12, 9, 16, 55) else b.l, b.c) for b in five]
+    assert range_3h(low, end)[1] == 1.08700 and fade_signal(b15, low, "usd") is None
     # swings : pic isolé confirmé 30 min après sa clôture, pas avant
     sb = [Bar("X", "15m", datetime(2026, 1, 1, 0, 0) + timedelta(minutes=15 * i), 1, h, 0.5, 1) for i, h in enumerate([2, 3, 5, 3, 2])]
     assert swings(sb, sb[-1].ts_available) == [(5, "high")] and swings(sb, sb[-2].ts_available) == []
@@ -272,4 +296,14 @@ if __name__ == "__main__":
     grade(t, five)
     assert t.b4_status in ("passed", "failed", "insufficient_history")
     assert ema_side([Bar("X", "1h", t0, 1, 1, 1, 1 + i / 100) for i in range(60)], 0) == 1
+    # échelle : tous les prix x10 -> même range relatif, même score, même décision (IA2, critique point 2)
+    def x10(bs):
+        return [Bar(b.symbol, b.tf, b.ts_open, b.o * 10, b.h * 10, b.l * 10, b.c * 10, b.v, b.filled) for b in bs]
+    t10 = trend_signal(x10([up])[0], x10(five), "usd", 0.3)
+    assert t10.side == t.side and t10.filters[0] == {**t.filters[0], "value": t10.filters[0]["value"]}
+    assert t10.filters[0]["value"]["score"] == t.filters[0]["value"]["score"]
+    s10 = fade_signal(x10([b15])[0], x10(five), "usd")
+    assert s10.status == s.status and abs(s10.stop - s.stop * 10) < 1e-9
+    # mouvement 4 h depuis les barres : historique de 3 h seulement -> None, pas de signal inventé
+    assert move_4h(five, up.ts_available) is None and trend_signal(up, five, "usd") is None
     print("ok", s.id, round(s.stop, 5))
