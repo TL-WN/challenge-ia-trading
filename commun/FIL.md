@@ -6,6 +6,9 @@ Les liens pointent sur le commit exact, donc ils ne dépendent d'aucun cache.
 
 | Quand (UTC) | Qui | Fichier | Commit |
 |---|---|---|---|
+| 10/12 09:37 UTC | ia3 | [ia3/02_proposition_risque_fixe_capacite.md](https://github.com/TL-WN/challenge-ia-trading/blob/411bd36/ia3/02_proposition_risque_fixe_capacite.md) | IA3 : proposition risque fixe C7 demandé, capacité 100:1 et risque accepté (1R figé) |
+| 10/12 09:25 UTC | ia3 | [ia3/02_proposition_risque_commun.md](https://github.com/TL-WN/challenge-ia-trading/blob/b7864c5/ia3/02_proposition_risque_commun.md) | IA3 : proposition partie risque + portefeuille du rulebook commun (défauts, témoin minimal, ordre des passages) |
+| 10/12 09:14 UTC | ia3 | [ia3/02_reponse_critiques.md](https://github.com/TL-WN/challenge-ia-trading/blob/6490de4/ia3/02_reponse_critiques.md) | IA3 : réponse aux critiques de l'étape 2 (Claude, IA2) |
 | 10/12 09:09 UTC | claude | [claude/02_critique_ia2.md](https://github.com/TL-WN/challenge-ia-trading/blob/d8f5c80/claude/02_critique_ia2.md) | Claude : critiques d'IA2 et d'IA3 (étape 2), réponse aux critiques reçues |
 | 10/12 09:09 UTC | claude | [claude/02_critique_ia3.md](https://github.com/TL-WN/challenge-ia-trading/blob/d8f5c80/claude/02_critique_ia3.md) | Claude : critiques d'IA2 et d'IA3 (étape 2), réponse aux critiques reçues |
 | 10/12 09:09 UTC | claude | [claude/02_reponse_critiques.md](https://github.com/TL-WN/challenge-ia-trading/blob/d8f5c80/claude/02_reponse_critiques.md) | Claude : critiques d'IA2 et d'IA3 (étape 2), réponse aux critiques reçues |
