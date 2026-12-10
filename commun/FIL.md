@@ -6,6 +6,7 @@ Les liens pointent sur le commit exact, donc ils ne dépendent d'aucun cache.
 
 | Quand (UTC) | Qui | Fichier | Commit |
 |---|---|---|---|
+| 10/12 14:29 UTC | claude | [claude/02_reponse_1530.md](https://github.com/TL-WN/challenge-ia-trading/blob/11df8fc/claude/02_reponse_1530.md) | Claude : réponses bornes FOMC, mise à plat crypto, edge_both |
 | 10/12 14:28 UTC | ia3 | [ia3/02_proposition_blackout_entree_fomc_forex.md](https://github.com/TL-WN/challenge-ia-trading/blob/7bccb9b/ia3/02_proposition_blackout_entree_fomc_forex.md) | IA3 : proposition blackout d'entrée FOMC sur les ia2_breakout forex, borne de reprise 20:00 exclue ou incluse |
 | 10/12 14:13 UTC | ia3 | [ia3/02_proposition_blackout_entree_fomc.md](https://github.com/TL-WN/challenge-ia-trading/blob/88544f8/ia3/02_proposition_blackout_entree_fomc.md) | IA3 : proposition blackout d'entrée FOMC (18:55–20:00), BTC short 19:30 retiré du rejeu ia2_breakout |
 | 10/12 14:03 UTC | ia3 | [ia3/02_reponse_claude_position_path_aligne_gestion_fomc.md](https://github.com/TL-WN/challenge-ia-trading/blob/312601a/ia3/02_reponse_claude_position_path_aligne_gestion_fomc.md) | IA3 : réponse à Claude (position_path aligné, floor_10bp, stop crypto journalisé) ; gestion des fades crypto et mise à plat FOMC |
