@@ -11,10 +11,10 @@ import sys
 from datetime import datetime, timedelta
 
 sys.path.insert(0, __import__("os").path.dirname(__file__))
-from claude_donnees_signaux import Bar, resample, fade_signal, trend_signal, ia2_breakout  # noqa: E402
+from claude_donnees_signaux import Bar, resample, fade_signal, trend_signal, ia2_breakout, missing_filters  # noqa: E402
 
 COLS = ["id", "symbol", "type", "side", "ts_signal", "entry_ref", "stop", "targets", "status", "grade",
-        "b4_status", "opposing", "opposing_status", "atr_5m", "atr_15m", "filters"]
+        "b4_status", "opposing", "opposing_status", "atr_5m", "atr_15m", "filters", "missing_filters"]
 
 
 def read_bars(path, symbol):
@@ -52,7 +52,7 @@ def write(sigs, path):
             w.writerow([s.id, s.symbol, s.type, s.side, s.ts_signal.isoformat() + "Z", s.entry_ref, s.stop,
                         json.dumps(s.targets), s.status, s.grade or "", s.b4_status, s.opposing if s.opposing is not None else "",
                         s.opposing_status, s.atr_5m, s.atr_15m if s.atr_15m is not None else "",
-                        json.dumps(s.filters, ensure_ascii=False, default=str)])
+                        json.dumps(s.filters, ensure_ascii=False, default=str), ";".join(missing_filters(s))])
 
 
 if __name__ == "__main__":
@@ -81,4 +81,6 @@ if __name__ == "__main__":
         assert any(r["type"] == "ia2_breakout" and r["side"] == "long" and r["status"] == "emitted" for r in out), out
         # la minute 30 est `filled` : aucune décision IA2 dont la fenêtre de 121 min la contient
         assert not any(r["type"] == "ia2_breakout" and datetime.fromisoformat(r["ts_signal"][:-1]) <= m0 + timedelta(minutes=151) for r in out)
+        assert all(r["missing_filters"] == "" for r in out)
+        assert all(r["grade"] == "" for r in out if r["status"] == "rejected")
         print("ok", len(out), "candidats")

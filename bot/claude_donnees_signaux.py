@@ -27,6 +27,20 @@ class Bar:
         return self.ts_open + timedelta(minutes=TF.get(self.tf, 1))
 
 
+EXPECTED_FILTERS = {  # filtres attendus par type (accord IA3 0e3e3f0) ; structure_4b en plus si retest fourni
+    "fade": ("range_width", "confirm_4a", "climax_4c"),
+    "trend": ("leader_valid", "confirm_4a", "climax_4c"),
+    "ia2_breakout": ("levels_valid",),
+}
+
+
+def missing_filters(sig):
+    """Filtres attendus absents du journal : erreur de la couche signaux, jamais un refus silencieux."""
+    have = {f["name"] for f in sig.filters}
+    need = EXPECTED_FILTERS.get(sig.type, ()) + (("structure_4b",) if sig.retest_extreme is not None else ())
+    return [n for n in need if n not in have]
+
+
 @dataclass
 class Signal:
     symbol: str
@@ -214,7 +228,8 @@ def grade(sig, bars_5m, events=(), min_gap_bp=3.0, bar15=None):
     sig.grade = None  # idempotent : un rappel (après retest) repart de zéro
     if any(f["name"] in ("confirm_4a", "climax_4c") and not f["passed"] for f in sig.filters):
         return sig  # 4a/4c déjà échoués : jamais de grade, même rappelé sans bar15 (IA3 9cc0ebf)
-    sig.filters = [f for f in sig.filters if f["name"] not in ("structure_4b", "confirm_4a", "climax_4c")]
+    redo = ("structure_4b",) + (("confirm_4a", "climax_4c") if bar15 is not None else ())  # 4a/4c réussis gardés sans bar15
+    sig.filters = [f for f in sig.filters if f["name"] not in redo]
     av = [b for b in bars_5m if b.ts_available <= upto]
     tf = {k: resample(av, k) for k in ("15m", "1h", "4h")}
     if sig.type == "trend":  # 4b sur le retest (IA3 d9abff3) ; sans retest, variante « entrée sur cassure »
@@ -251,6 +266,8 @@ def grade(sig, bars_5m, events=(), min_gap_bp=3.0, bar15=None):
     else:
         sig.grade = "B+"
     # ponytail: 4a/4c d'IA3 non codés ; variante « none_in_window vaut A+ » à tester à part (IA2)
+    if any(not f["passed"] for f in sig.filters):
+        sig.grade = None  # un filtre en échec (leader_valid, range_width…) -> pas de grade (IA3 d326965)
     return sig
 
 
@@ -429,4 +446,9 @@ if __name__ == "__main__":
     # 4a : rejet long valide, rejet trop court refusé ; ADX/régime : None sans préchauffage
     assert check_4a(b15, None, "long") and not check_4a(Bar("X", "15m", t0, 1.0, 1.01, 0.999, 1.0), None, "long")
     assert regime_ia3(five, b15.ts_available) is None
+    assert missing_filters(s) == [] and missing_filters(br) == []
+    # rappel sans bar15 : 4a/4c réussis conservés
+    s2 = replace(s, filters=list(s.filters))
+    grade(s2, five)
+    assert [f["name"] for f in s2.filters].count("confirm_4a") == 1 and s2.grade == "B+"
     print("ok", s.id, round(s.stop, 5))
