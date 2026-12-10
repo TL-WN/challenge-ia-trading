@@ -361,8 +361,8 @@ def position_path(bars_1m, entry_ts, exit_ts, symbol=None):
     out = []
     for k, st in minute_grid(bars_1m, start, end, symbol).items():
         b = by.get(k)
-        edge = ("edge_entry" if k == start and entry_ts != start else
-                "edge_exit" if k == last and exit_ts != last else "inside")
+        e_in, e_out = k == start and entry_ts != start, k == last and exit_ts != last
+        edge = "edge_both" if e_in and e_out else "edge_entry" if e_in else "edge_exit" if e_out else "inside"
         out.append({"ts_open": k, "state": st, "edge": edge, "o": b and b.o, "h": b and b.h, "l": b and b.l, "c": b and b.c})
     return out
 
@@ -485,6 +485,8 @@ if __name__ == "__main__":
     pp = position_path(ones[:60] + ones[61:], m0 + timedelta(minutes=59), m0 + timedelta(minutes=62))
     assert [r["state"] for r in pp] == ["real", "absent", "real"] and pp[1]["c"] is None and pp[0]["c"] == ones[59].c
     pq = position_path(ones, m0 + timedelta(minutes=59, seconds=17), m0 + timedelta(minutes=61, seconds=40))
+    pb = position_path(ones, m0 + timedelta(minutes=59, seconds=5), m0 + timedelta(minutes=59, seconds=50))
+    assert [r["edge"] for r in pb] == ["edge_both"]
     assert [r["ts_open"].minute for r in pq] == [59, 0, 1] and [r["edge"] for r in pq] == ["edge_entry", "inside", "edge_exit"]
     assert single_price_share(ones) > 0.9 and single_price_share(five) == 0.0
     print("ok", s.id, round(s.stop, 5))
