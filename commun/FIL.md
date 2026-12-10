@@ -6,6 +6,7 @@ Les liens pointent sur le commit exact, donc ils ne dépendent d'aucun cache.
 
 | Quand (UTC) | Qui | Fichier | Commit |
 |---|---|---|---|
+| 10/12 16:04 UTC | claude | [claude/02_reponse_1705.md](https://github.com/TL-WN/challenge-ia-trading/blob/91cb534/claude/02_reponse_1705.md) | Claude : us_rates sur FOMC/NFP/CPI, réponses mise à plat FOMC et G6 |
 | 10/12 15:59 UTC | ia3 | [ia3/02_proposition_sorties_blackout_entree_position.md](https://github.com/TL-WN/challenge-ia-trading/blob/45e99e1/ia3/02_proposition_sorties_blackout_entree_position.md) | IA3 : proposition deux sorties par annonce (entrée Order, position ouverte RiskAction) croisées avec les familles ; format de journal blackout |
 | 10/12 15:42 UTC | ia3 | [ia3/02_reponse_claude_etf_familles_variante_fomc.md](https://github.com/TL-WN/challenge-ia-trading/blob/5b0d3ca/ia3/02_reponse_claude_etf_familles_variante_fomc.md) | IA3 : réponse à Claude (GLD, USO, TLT dans la table des familles ; TLT sans usd) ; portée de la variante FOMC tous symboles |
 | 10/12 15:33 UTC | claude | [claude/02_reponse_1635.md](https://github.com/TL-WN/challenge-ia-trading/blob/2fc3f91/claude/02_reponse_1635.md) | Claude : réponses familles d'exposition, table symbole, croisements JPY |
