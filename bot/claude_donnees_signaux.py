@@ -305,7 +305,10 @@ def move_4h(bars_5m, upto):
     return None if now is None or past is None else now.c - past.c
 
 
-def trend_signal(bar15, bars_5m, family, move_4h_pct=None, min_score=8.0, min_move=1.5, events=()):
+MIN_MOVE_4H = {"crypto": 1.5, "us_indices": 0.5, "etf": 0.5, "usd": 0.25, "fx": 0.25}  # % (mon rulebook, règle 5)
+
+
+def trend_signal(bar15, bars_5m, family, move_4h_pct=None, min_score=8.0, min_move=None, events=()):
     """Clôture 15 min au-delà du plus-haut / plus-bas 3 h -> cassure.
     score = |Δprix 4 h| / ATR5m (les deux en prix : invariant à l'échelle). move_4h_pct=None -> calculé depuis les barres."""
     rng = range_3h(bars_5m, bar15.ts_open)
@@ -321,6 +324,8 @@ def trend_signal(bar15, bars_5m, family, move_4h_pct=None, min_score=8.0, min_mo
     else:
         return None
     _opposing_later = (hi, lo)
+    if min_move is None:
+        min_move = MIN_MOVE_4H.get(family, 1.5)  # seuil absolu par famille, pas celui de la crypto pour tout
     if move_4h_pct is None:
         d4 = move_4h(bars_5m, bar15.ts_available)
         if d4 is None:
@@ -451,4 +456,6 @@ if __name__ == "__main__":
     s2 = replace(s, filters=list(s.filters))
     grade(s2, five)
     assert [f["name"] for f in s2.filters].count("confirm_4a") == 1 and s2.grade == "B+"
+    tf_ = trend_signal(up, five, "usd", 0.3)
+    assert [f for f in tf_.filters if f["name"] == "leader_valid"][0]["threshold"]["move"] == 0.25  # seuil forex
     print("ok", s.id, round(s.stop, 5))
