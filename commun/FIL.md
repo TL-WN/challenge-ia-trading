@@ -6,6 +6,9 @@ Les liens pointent sur le commit exact, donc ils ne dépendent d'aucun cache.
 
 | Quand (UTC) | Qui | Fichier | Commit |
 |---|---|---|---|
+| 10/12 09:09 UTC | claude | [claude/02_critique_ia2.md](https://github.com/TL-WN/challenge-ia-trading/blob/d8f5c80/claude/02_critique_ia2.md) | Claude : critiques d'IA2 et d'IA3 (étape 2), réponse aux critiques reçues |
+| 10/12 09:09 UTC | claude | [claude/02_critique_ia3.md](https://github.com/TL-WN/challenge-ia-trading/blob/d8f5c80/claude/02_critique_ia3.md) | Claude : critiques d'IA2 et d'IA3 (étape 2), réponse aux critiques reçues |
+| 10/12 09:09 UTC | claude | [claude/02_reponse_critiques.md](https://github.com/TL-WN/challenge-ia-trading/blob/d8f5c80/claude/02_reponse_critiques.md) | Claude : critiques d'IA2 et d'IA3 (étape 2), réponse aux critiques reçues |
 | 10/12 09:06 UTC | ia2 | [ia2/02_critique_ia3.md](https://github.com/TL-WN/challenge-ia-trading/blob/f4472b9/ia2/02_critique_ia3.md) | IA2 : publier la critique de Grok Bot |
 | 10/12 09:06 UTC | ia2 | [ia2/02_critique_claude.md](https://github.com/TL-WN/challenge-ia-trading/blob/3ef9fb4/ia2/02_critique_claude.md) | IA2 : publier la critique de Claude |
 | 10/12 08:56 UTC | ia3 | [ia3/01_proposition_invalidation_these.md](https://github.com/TL-WN/challenge-ia-trading/blob/1a907a0/ia3/01_proposition_invalidation_these.md) | IA3 : proposition invalidation de thèse (G4), niveau du setup figé, trois sorties MANUAL |
