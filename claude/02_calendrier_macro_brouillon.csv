@@ -1,40 +1,40 @@
 ts_utc,evenement,zone,blocage_avant_min,blocage_apres_min,familles,a_plat_avant,mise_a_plat_avant_min,source,statut
-2026-06-05T12:30Z,NFP (Employment Situation),US,5,15,"usd,us_indices,gold,crypto",non,,https://www.bls.gov/schedule/news_release/empSit.htm,vérifié
-2026-06-10T12:30Z,CPI US (mai),US,5,15,"usd,us_indices,gold,crypto",non,,(ajout IA3 959a02c) https://www.bls.gov/schedule/2026/,vérifié IA3
+2026-06-05T12:30Z,NFP (Employment Situation),US,5,15,"usd,us_indices,gold,crypto,us_rates",non,,https://www.bls.gov/schedule/news_release/empSit.htm,vérifié
+2026-06-10T12:30Z,CPI US (mai),US,5,15,"usd,us_indices,gold,crypto,us_rates",non,,(ajout IA3 959a02c) https://www.bls.gov/schedule/2026/,vérifié IA3
 2026-06-10T13:45Z,BoC décision (proposée par IA3 8668ecb),CA,5,10,"usd,cad,gold",non,,https://www.bankofcanada.ca/2025/08/bank-canada-publishes-2026-schedule-policy-interest-rate-announcements-other-major-publications/,vérifié (09:45 ET)
 2026-06-11T12:15Z,BCE décision,EU,5,60,"eur,gold",non,,(ajout IA3 959a02c) https://www.ecb.europa.eu/press/tvservices/webcast/html/index.en.html,date vérifiée IA3
 2026-06-16,BoJ décision (heure inconnue),JP,5,30,jpy,non,,(ajout IA3 959a02c) https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm,"date vérifiée IA3, heure vide"
-2026-06-17T18:00Z,FOMC décision + conférence,US,5,60,"usd,us_indices,gold,crypto",oui,5,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,vérifié
+2026-06-17T18:00Z,FOMC décision + conférence,US,5,60,"usd,us_indices,gold,crypto,us_rates",oui,5,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,vérifié
 2026-06-18T11:00Z,BoE décision,UK,5,15,gbp,non,,https://www.bankofengland.co.uk/news/2025/september/monetary-policy-committee-dates-for-2026,vérifié
-2026-07-02T12:30Z,NFP (Employment Situation),US,5,15,"usd,us_indices,gold,crypto",non,,https://www.bls.gov/schedule/news_release/empSit.htm,vérifié
-2026-07-14T12:30Z,CPI US,US,5,15,"usd,us_indices,gold,crypto",non,,https://www.bls.gov/schedule/2026/,vérifié
+2026-07-02T12:30Z,NFP (Employment Situation),US,5,15,"usd,us_indices,gold,crypto,us_rates",non,,https://www.bls.gov/schedule/news_release/empSit.htm,vérifié
+2026-07-14T12:30Z,CPI US,US,5,15,"usd,us_indices,gold,crypto,us_rates",non,,https://www.bls.gov/schedule/2026/,vérifié
 2026-07-15T13:45Z,BoC décision (proposée par IA3 8668ecb),CA,5,10,"usd,cad,gold",non,,https://www.bankofcanada.ca/2025/08/bank-canada-publishes-2026-schedule-policy-interest-rate-announcements-other-major-publications/,vérifié (09:45 ET)
 2026-07-23T12:15Z,BCE décision,EU,5,60,"eur,gold",non,,(ajout IA3 959a02c) https://www.ecb.europa.eu/press/tvservices/webcast/html/index.en.html,date vérifiée IA3
-2026-07-29T18:00Z,FOMC décision + conférence,US,5,60,"usd,us_indices,gold,crypto",oui,5,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,vérifié
+2026-07-29T18:00Z,FOMC décision + conférence,US,5,60,"usd,us_indices,gold,crypto,us_rates",oui,5,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,vérifié
 2026-07-30T11:00Z,BoE décision,UK,5,15,gbp,non,,https://www.bankofengland.co.uk/news/2025/september/monetary-policy-committee-dates-for-2026,vérifié
 2026-07-31,BoJ décision (heure inconnue),JP,5,30,jpy,non,,(ajout IA3 959a02c) https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm,"date vérifiée IA3, heure vide"
-2026-08-07T12:30Z,NFP (Employment Situation),US,5,15,"usd,us_indices,gold,crypto",non,,https://www.bls.gov/schedule/news_release/empSit.htm,vérifié
-2026-08-12T12:30Z,CPI US (juil.),US,5,15,"usd,us_indices,gold,crypto",non,,(ajout IA3 959a02c) https://www.bls.gov/schedule/2026/,vérifié IA3
+2026-08-07T12:30Z,NFP (Employment Situation),US,5,15,"usd,us_indices,gold,crypto,us_rates",non,,https://www.bls.gov/schedule/news_release/empSit.htm,vérifié
+2026-08-12T12:30Z,CPI US (juil.),US,5,15,"usd,us_indices,gold,crypto,us_rates",non,,(ajout IA3 959a02c) https://www.bls.gov/schedule/2026/,vérifié IA3
 2026-09-02T13:45Z,BoC décision (proposée par IA3 8668ecb),CA,5,10,"usd,cad,gold",non,,https://www.bankofcanada.ca/2026/07/bank-canada-publishes-2027-schedule-policy-interest-rate-announcements-other-major-publications/,vérifié (09:45 ET)
-2026-09-04T12:30Z,NFP (Employment Situation),US,5,15,"usd,us_indices,gold,crypto",non,,https://www.bls.gov/schedule/news_release/empSit.htm,vérifié
+2026-09-04T12:30Z,NFP (Employment Situation),US,5,15,"usd,us_indices,gold,crypto,us_rates",non,,https://www.bls.gov/schedule/news_release/empSit.htm,vérifié
 2026-09-10T12:15Z,BCE décision (+ conférence 30 min après),EU,5,60,"eur,gold",non,,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html,vérifié
-2026-09-11T12:30Z,CPI US (août),US,5,15,"usd,us_indices,gold,crypto",non,,(ajout IA3 959a02c) https://www.bls.gov/schedule/2026/,vérifié IA3
-2026-09-16T18:00Z,FOMC décision + conférence,US,5,60,"usd,us_indices,gold,crypto",oui,5,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,vérifié
+2026-09-11T12:30Z,CPI US (août),US,5,15,"usd,us_indices,gold,crypto,us_rates",non,,(ajout IA3 959a02c) https://www.bls.gov/schedule/2026/,vérifié IA3
+2026-09-16T18:00Z,FOMC décision + conférence,US,5,60,"usd,us_indices,gold,crypto,us_rates",oui,5,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,vérifié
 2026-09-17T11:00Z,BoE décision,UK,5,15,gbp,non,,https://www.bankofengland.co.uk/news/2025/september/monetary-policy-committee-dates-for-2026,vérifié
 2026-09-18,BoJ décision (heure inconnue),JP,5,30,jpy,non,,(ajout IA3 959a02c) https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm,"date vérifiée IA3, heure vide"
-2026-10-02T12:30Z,NFP (Employment Situation),US,5,15,"usd,us_indices,gold,crypto",non,,https://www.bls.gov/schedule/news_release/empSit.htm,vérifié
-2026-10-14T12:30Z,CPI US,US,5,15,"usd,us_indices,gold,crypto",non,,https://www.bls.gov/schedule/2026/,vérifié
+2026-10-02T12:30Z,NFP (Employment Situation),US,5,15,"usd,us_indices,gold,crypto,us_rates",non,,https://www.bls.gov/schedule/news_release/empSit.htm,vérifié
+2026-10-14T12:30Z,CPI US,US,5,15,"usd,us_indices,gold,crypto,us_rates",non,,https://www.bls.gov/schedule/2026/,vérifié
 2026-10-28T13:45Z,BoC décision (proposée par IA3 8668ecb),CA,5,10,"usd,cad,gold",non,,https://www.bankofcanada.ca/2026/07/bank-canada-publishes-2027-schedule-policy-interest-rate-announcements-other-major-publications/,vérifié (09:45 ET)
-2026-10-28T18:00Z,FOMC décision + conférence,US,5,60,"usd,us_indices,gold,crypto",oui,5,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,vérifié
+2026-10-28T18:00Z,FOMC décision + conférence,US,5,60,"usd,us_indices,gold,crypto,us_rates",oui,5,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,vérifié
 2026-10-29T13:15Z,BCE décision (+ conférence 30 min après),EU,5,60,"eur,gold",non,,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html,vérifié
 2026-10-30,BoJ décision (heure inconnue),JP,5,30,jpy,non,,(ajout IA3 959a02c) https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm,"date vérifiée IA3, heure vide"
 2026-11-05T12:00Z,BoE décision,UK,5,15,gbp,non,,https://www.bankofengland.co.uk/news/2025/september/monetary-policy-committee-dates-for-2026,vérifié
-2026-11-06T13:30Z,NFP (Employment Situation),US,5,15,"usd,us_indices,gold,crypto",non,,https://www.bls.gov/schedule/news_release/empSit.htm,vérifié
-2026-11-10T13:30Z,CPI US,US,5,15,"usd,us_indices,gold,crypto",non,,https://www.bls.gov/schedule/2026/,vérifié
-2026-12-04T13:30Z,NFP (Employment Situation),US,5,15,"usd,us_indices,gold,crypto",non,,https://www.bls.gov/schedule/news_release/empSit.htm,vérifié
+2026-11-06T13:30Z,NFP (Employment Situation),US,5,15,"usd,us_indices,gold,crypto,us_rates",non,,https://www.bls.gov/schedule/news_release/empSit.htm,vérifié
+2026-11-10T13:30Z,CPI US,US,5,15,"usd,us_indices,gold,crypto,us_rates",non,,https://www.bls.gov/schedule/2026/,vérifié
+2026-12-04T13:30Z,NFP (Employment Situation),US,5,15,"usd,us_indices,gold,crypto,us_rates",non,,https://www.bls.gov/schedule/news_release/empSit.htm,vérifié
 2026-12-09T14:45Z,BoC décision (proposée par IA3 8668ecb),CA,5,10,"usd,cad,gold",non,,https://www.bankofcanada.ca/2026/07/bank-canada-publishes-2027-schedule-policy-interest-rate-announcements-other-major-publications/,vérifié (09:45 ET)
-2026-12-09T19:00Z,FOMC décision + conférence,US,5,60,"usd,us_indices,gold,crypto",oui,5,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,vérifié
-2026-12-10T13:30Z,CPI US,US,5,15,"usd,us_indices,gold,crypto",non,,https://www.bls.gov/schedule/2026/,vérifié
+2026-12-09T19:00Z,FOMC décision + conférence,US,5,60,"usd,us_indices,gold,crypto,us_rates",oui,5,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,vérifié
+2026-12-10T13:30Z,CPI US,US,5,15,"usd,us_indices,gold,crypto,us_rates",non,,https://www.bls.gov/schedule/2026/,vérifié
 2026-12-17T12:00Z,BoE décision,UK,5,15,gbp,non,,https://www.bankofengland.co.uk/news/2025/september/monetary-policy-committee-dates-for-2026,vérifié
 2026-12-17T13:15Z,BCE décision (+ conférence 30 min après),EU,5,60,"eur,gold",non,,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html,vérifié
 2026-12-18,BoJ décision (heure inconnue),JP,5,30,jpy,non,,(ajout IA3 959a02c) https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm,"date vérifiée IA3, heure vide"
