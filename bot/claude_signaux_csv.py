@@ -11,7 +11,7 @@ import sys
 from datetime import datetime, timedelta
 
 sys.path.insert(0, __import__("os").path.dirname(__file__))
-from claude_donnees_signaux import Bar, resample, fade_signal, trend_signal, ia2_breakout, missing_filters  # noqa: E402
+from claude_donnees_signaux import Bar, resample, fade_signal, trend_signal, ia2_breakout, missing_filters, single_price_share  # noqa: E402
 
 COLS = ["id", "symbol", "type", "side", "ts_signal", "entry_ref", "stop", "targets", "status", "grade",
         "b4_status", "opposing", "opposing_status", "atr_5m", "atr_15m", "filters", "missing_filters"]
@@ -59,7 +59,11 @@ if __name__ == "__main__":
     if len(sys.argv) >= 5:
         args = sys.argv[1:]
         pas = int(args[args.index("--pas-ia2") + 1]) if "--pas-ia2" in args else 5
-        sigs = run(read_bars(args[0], args[1]), args[2], pas)
+        bars = read_bars(args[0], args[1])
+        sp = single_price_share(bars)
+        if sp and sp > 0.5:
+            print(f"ATTENTION : {sp:.0%} des minutes ont o=h=l=c (pas de mèche intraminute) : 4a et stop_trigger=observation non mesurables")
+        sigs = run(bars, args[2], pas)
         write(sigs, args[3])
         print(len(sigs), "candidats,", sum(s.status == "emitted" for s in sigs), "émis ->", args[3])
     else:  # auto-test : 3 h plates puis une cassure tenue -> au moins un ia2_breakout long émis, lu et réécrit

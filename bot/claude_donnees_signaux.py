@@ -350,6 +350,24 @@ def minute_grid(bars_1m, start, end, symbol=None):
     return {start + timedelta(minutes=i): have.get(start + timedelta(minutes=i), "absent") for i in range(n)}
 
 
+def position_path(bars_1m, entry_ts, exit_ts, symbol=None):
+    """Chemin d'une position pour la couche risque (IA3 e9c0791) : une ligne par minute de [entry_ts, exit_ts[
+    (ts_open), avec o/h/l/c et l'état real / filled / absent. Une minute absente reste sans prix."""
+    by = {b.ts_open: b for b in bars_1m if symbol is None or b.symbol == symbol}
+    out = []
+    for k, st in minute_grid(bars_1m, entry_ts, exit_ts, symbol).items():
+        b = by.get(k)
+        out.append({"ts_open": k, "state": st, "o": b and b.o, "h": b and b.h, "l": b and b.l, "c": b and b.c})
+    return out
+
+
+def single_price_share(bars_1m):
+    """Part des minutes où o = h = l = c (source sans mèche intraminute, ex. forex Yahoo). Proche de 1 :
+    les mèches et la variante stop_trigger=observation ne sont pas mesurables sur cette source (IA3 5cac788)."""
+    real = [b for b in bars_1m if not b.filled]
+    return sum(b.o == b.h == b.l == b.c for b in real) / len(real) if real else None
+
+
 def ia2_breakout(bars_1m, t, family):
     """Cassure d'IA2 (ia2/01_rulebook.md §A2), à l'identique. `t` = heure de clôture de la minute de décision.
     Exige les 121 clôtures réelles de t-120 à t ; range = 61 clôtures de t-70 à t-10 ; long si min(C, C5) > H,
@@ -458,4 +476,7 @@ if __name__ == "__main__":
     assert [f["name"] for f in s2.filters].count("confirm_4a") == 1 and s2.grade == "B+"
     tf_ = trend_signal(up, five, "usd", 0.3)
     assert [f for f in tf_.filters if f["name"] == "leader_valid"][0]["threshold"]["move"] == 0.25  # seuil forex
+    pp = position_path(ones[:60] + ones[61:], m0 + timedelta(minutes=59), m0 + timedelta(minutes=62))
+    assert [r["state"] for r in pp] == ["real", "absent", "real"] and pp[1]["c"] is None and pp[0]["c"] == ones[59].c
+    assert single_price_share(ones) > 0.9 and single_price_share(five) == 0.0
     print("ok", s.id, round(s.stop, 5))
