@@ -351,13 +351,19 @@ def minute_grid(bars_1m, start, end, symbol=None):
 
 
 def position_path(bars_1m, entry_ts, exit_ts, symbol=None):
-    """Chemin d'une position pour la couche risque (IA3 e9c0791) : une ligne par minute de [entry_ts, exit_ts[
-    (ts_open), avec o/h/l/c et l'état real / filled / absent. Une minute absente reste sans prix."""
+    """Chemin d'une position pour la couche risque (IA3 e9c0791, 6ac257a) : une ligne par minute, alignée sur les
+    ts_open, de la minute qui contient l'entrée à celle qui contient la sortie. o/h/l/c + état real / filled / absent ;
+    `edge` = edge_entry / edge_exit si l'entrée ou la sortie tombe au milieu de cette minute, inside sinon."""
+    floor = lambda t: t.replace(second=0, microsecond=0)
+    start, last = floor(entry_ts), floor(exit_ts)
+    end = last + timedelta(minutes=1) if exit_ts != last else last  # sortie pile sur une minute : cette minute exclue
     by = {b.ts_open: b for b in bars_1m if symbol is None or b.symbol == symbol}
     out = []
-    for k, st in minute_grid(bars_1m, entry_ts, exit_ts, symbol).items():
+    for k, st in minute_grid(bars_1m, start, end, symbol).items():
         b = by.get(k)
-        out.append({"ts_open": k, "state": st, "o": b and b.o, "h": b and b.h, "l": b and b.l, "c": b and b.c})
+        edge = ("edge_entry" if k == start and entry_ts != start else
+                "edge_exit" if k == last and exit_ts != last else "inside")
+        out.append({"ts_open": k, "state": st, "edge": edge, "o": b and b.o, "h": b and b.h, "l": b and b.l, "c": b and b.c})
     return out
 
 
@@ -478,5 +484,7 @@ if __name__ == "__main__":
     assert [f for f in tf_.filters if f["name"] == "leader_valid"][0]["threshold"]["move"] == 0.25  # seuil forex
     pp = position_path(ones[:60] + ones[61:], m0 + timedelta(minutes=59), m0 + timedelta(minutes=62))
     assert [r["state"] for r in pp] == ["real", "absent", "real"] and pp[1]["c"] is None and pp[0]["c"] == ones[59].c
+    pq = position_path(ones, m0 + timedelta(minutes=59, seconds=17), m0 + timedelta(minutes=61, seconds=40))
+    assert [r["ts_open"].minute for r in pq] == [59, 0, 1] and [r["edge"] for r in pq] == ["edge_entry", "inside", "edge_exit"]
     assert single_price_share(ones) > 0.9 and single_price_share(five) == 0.0
     print("ok", s.id, round(s.stop, 5))
