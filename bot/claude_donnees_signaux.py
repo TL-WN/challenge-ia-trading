@@ -156,7 +156,59 @@ def ema_side(bars, price, n=20):
     return 1 if c[-1] > e else -1
 
 
-def grade(sig, bars_5m, events=(), min_gap_bp=3.0):
+def adx(bars, n=14):
+    """ADX Wilder ; None sans 3n barres réelles (préchauffage)."""
+    b = [x for x in bars if not x.filled]
+    if len(b) < 3 * n:
+        return None
+    tr, pdm, mdm = [], [], []
+    for p, c in zip(b, b[1:]):
+        up, dn = c.h - p.h, p.l - c.l
+        pdm.append(up if up > dn and up > 0 else 0.0)
+        mdm.append(dn if dn > up and dn > 0 else 0.0)
+        tr.append(max(c.h - c.l, abs(c.h - p.c), abs(c.l - p.c)))
+    def wilder(x):
+        out = [sum(x[:n])]
+        for v in x[n:]:
+            out.append(out[-1] - out[-1] / n + v)
+        return out
+    atr_, p_, m_ = wilder(tr), wilder(pdm), wilder(mdm)
+    dx = [100 * abs(pp - mm) / (pp + mm) if pp + mm else 0.0 for pp, mm, t in zip(p_, m_, atr_)]
+    a = sum(dx[:n]) / n
+    for v in dx[n:]:
+        a = (a * (n - 1) + v) / n
+    return a
+
+
+def regime_ia3(bars_5m, upto):
+    """Régime d'IA3 (S1–S3) : TREND si ADX15 ≥ 22 et EMA20 15 min / 1 h du même côté ; RANGE si ADX15 < 18 ; sinon NEUTRAL.
+    None si préchauffage insuffisant. ponytail: la branche « ≥ 3 swings alternés sur 2 h » de S2 n'est pas codée."""
+    av = [b for b in bars_5m if b.ts_available <= upto]
+    b15, b1h = resample(av, "15m"), resample(av, "1h")
+    a, s15, s1h = adx(b15), ema_side(b15, 0), ema_side(b1h, 0)
+    if a is None:
+        return None
+    if a >= 22 and s15 is not None and s15 == s1h:
+        return "TREND"
+    return "RANGE" if a < 18 else "NEUTRAL"
+
+
+def check_4a(bar, prev, side):
+    """4a d'IA3 (E2) : barre de rejet (mèche ≥ 50 % de la barre, clôture dans le tiers extérieur)
+    ou clôture englobante au-delà de l'extrême de la barre précédente."""
+    rng = bar.h - bar.l
+    if rng <= 0:
+        return False
+    if side == "long":
+        rej = (min(bar.o, bar.c) - bar.l) / rng >= 0.5 and (bar.c - bar.l) / rng >= 2 / 3
+        eng = prev is not None and bar.c > prev.h
+    else:
+        rej = (bar.h - max(bar.o, bar.c)) / rng >= 0.5 and (bar.h - bar.c) / rng >= 2 / 3
+        eng = prev is not None and bar.c < prev.l
+    return rej or eng
+
+
+def grade(sig, bars_5m, events=(), min_gap_bp=3.0, bar15=None):
     """Formule IA3 (c9f5a71) + 4b proposé par IA3 (2f670a6). Écrit sig.grade et le filtre structure_4b."""
     upto, d = sig.ts_signal, (1 if sig.side == "long" else -1)
     av = [b for b in bars_5m if b.ts_available <= upto]
@@ -174,6 +226,16 @@ def grade(sig, bars_5m, events=(), min_gap_bp=3.0):
             sig.filters.append(_f("structure_4b", sig.b4_status == "passed", round(gap, 1), min_gap_bp))
             if sig.b4_status == "failed":
                 return sig
+    if bar15 is not None:  # 4a et 4c d'IA3 (E2, E5) sur la barre 15 min du signal
+        prev = [b for b in tf["15m"] if b.ts_open < bar15.ts_open and not b.filled]
+        a15 = atr([b for b in tf["15m"] if b.ts_open < bar15.ts_open])
+        ok4a = check_4a(bar15, prev[-1] if prev else None, sig.side)
+        rng = bar15.h - bar15.l
+        ok4c = None if a15 is None else rng <= 1.5 * a15
+        sig.filters.append(_f("confirm_4a", ok4a, None, "rejet ≥ 50 % + tiers extérieur, ou clôture englobante"))
+        sig.filters.append(_f("climax_4c", ok4c is not False, None if a15 is None else round(rng / a15, 2), 1.5))
+        if not ok4a or ok4c is False:
+            return sig
     side = {k: ema_side(v, sig.entry_ref) for k, v in tf.items()}
     r = abs(sig.entry_ref - sig.stop)
     near_event = any(abs((e - upto).total_seconds()) <= 1800 for e in events)
@@ -209,7 +271,7 @@ def fade_signal(bar15, bars_5m, family, min_width_atr=4.0, events=()):
     s = Signal(bar15.symbol, side, "fade", bar15.ts_available, bar15.c, stop, targets, a, family)
     _opposing(s, bars_5m, rng)
     s.filters.append(_f("range_width", (hi - lo) / a >= min_width_atr, round((hi - lo) / a, 2), min_width_atr))
-    grade(s, bars_5m, events)
+    grade(s, bars_5m, events, bar15=bar15)
     # ponytail: momentum_1h, range_open_session, macro_blackout, grade, EMA/ADX/RSI à brancher (spec §2-3)
     return s
 
@@ -248,15 +310,16 @@ def trend_signal(bar15, bars_5m, family, move_4h_pct=None, min_score=8.0, min_mo
     _opposing(s, bars_5m, _opposing_later)
     s.filters.append(_f("leader_valid", score >= min_score and abs(move_4h_pct) >= min_move,
                         {"score": round(score, 1), "move_4h_pct": move_4h_pct}, {"score": min_score, "move": min_move}))
-    grade(s, bars_5m, events)
+    grade(s, bars_5m, events, bar15=bar15)
     # targets vides : pas de filtre R:R pour trend, sortie +1R puis trail (IA3). ponytail: stop_dist_max, session, grade (formule IA3) à brancher
     return s
 
 
-def minute_grid(bars_1m, start, end):
-    """État de chaque minute de [start, end[ : real / filled / absent. Ma couche ne crée jamais de barre :
-    une minute que la source n'a pas livrée reste absente (IA3 a4dfb35, 149d149)."""
-    have = {b.ts_open: ("filled" if b.filled else "real") for b in bars_1m}
+def minute_grid(bars_1m, start, end, symbol=None):
+    """État de chaque minute de [start, end[ : real / filled / absent. `start`, `end` et les clés sont des ts_open
+    (la minute de clé k couvre [k, k+1 min[). Ma couche ne crée jamais de barre : une minute que la source n'a pas
+    livrée reste absente (IA3 a4dfb35, 149d149, 54f2851). `symbol` filtre la liste si elle mélange plusieurs symboles."""
+    have = {b.ts_open: ("filled" if b.filled else "real") for b in bars_1m if symbol is None or b.symbol == symbol}
     n = int((end - start).total_seconds() // 60)
     return {start + timedelta(minutes=i): have.get(start + timedelta(minutes=i), "absent") for i in range(n)}
 
@@ -323,7 +386,9 @@ if __name__ == "__main__":
     assert swings(sb, sb[-1].ts_available) == [(5, "high")] and swings(sb, sb[-2].ts_available) == []
     assert s.atr_15m is not None and s.opposing_type in ("lid", "minor", "none")
     assert s.grade == "B+" and s.opposing_status == "found" and s.opposing_window_bars < OPP_WINDOW  # EMA sans préchauffage -> B+
-    assert t.b4_status == "pending_retest" and t.grade == "B+"  # entrée sur cassure : 4b pas encore évaluable
+    assert t.b4_status == "pending_retest"  # entrée sur cassure : 4b pas encore évaluable
+    c4 = [f for f in t.filters if f["name"] == "climax_4c"][0]
+    assert not c4["passed"] and c4["value"] > 1.5 and t.grade is None  # barre de cassure = climax (2,1 ATR15) -> pas de grade
     t.retest_extreme = 1.0870
     grade(t, five)
     assert t.b4_status in ("passed", "failed", "insufficient_history")
@@ -351,4 +416,8 @@ if __name__ == "__main__":
     assert ia2_breakout(ones[:60] + ones[61:], tt, "crypto") is None  # une minute absente -> rien
     g = minute_grid(ones[:60] + ones[61:], m0, m0 + timedelta(minutes=121))
     assert g[m0 + timedelta(minutes=60)] == "absent" and g[m0] == "real" and len(g) == 121
+    assert minute_grid(ones, m0, m0 + timedelta(minutes=2), symbol="BTC/USD")[m0] == "absent"
+    # 4a : rejet long valide, rejet trop court refusé ; ADX/régime : None sans préchauffage
+    assert check_4a(b15, None, "long") and not check_4a(Bar("X", "15m", t0, 1.0, 1.01, 0.999, 1.0), None, "long")
+    assert regime_ia3(five, b15.ts_available) is None
     print("ok", s.id, round(s.stop, 5))
