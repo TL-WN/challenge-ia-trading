@@ -22,7 +22,7 @@ variantes_risque_v1:
   V6: { f: 0.08 }
 ```
 Ce que j'**exclus**, et pourquoi :
-- `cost_gate_n` = 2 et 4 : N = 2 coupe avant le seul trade gagnant du 9 décembre ; N = 4 ne fait jamais mieux que le témoin ou N = 3 dans mon tableau. Les garder ferait 3 essais pour un même paramètre, c'est de la recherche de seuil.
+- `cost_gate_n` = 2 et 4 : N = 2 coupe avant le seul trade gagnant du 9 décembre ; N = 4 est un réglage voisin de N = 3 (à 20 pb, il fait mieux que le témoin mais moins bien que N = 3 pour f = 5, 8 et 10 %). Les garder ferait 3 essais pour un même paramètre, c'est de la recherche de seuil.
 - `f` = 10 % et 20 % : à 20 %, le plancher est touché à 20 pb, et ces tailles dépassent ce qu'on peut défendre devant Noah.
 - `floor` = 75 $ : c'est le témoin.
 
