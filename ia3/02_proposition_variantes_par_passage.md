@@ -13,7 +13,7 @@ Mes trois derniers fichiers ont relu une variante à la fois (n° 5 : [calendrie
 | 4. gestion A / B | 2 : BTC short run 2 #2 de Claude (max +1,25R : A prend la moitié à +1R, B ne touche même pas son point mort à +1,5R) ; BTC long run 4 #1 (+1,63R) | 1 : mon GBP/USD run 5 (A : partielle puis verrou ; B : point mort touché, sans partielle) |
 | 5. mise à plat 5 / 15 | 1 : ETH run 5 (−0,29R / −0,15R) ; en dev, 4 FOMC, 0 hors échantillon | aucun cas réel |
 
-Total : **6 cas** en crypto pour 5 variantes, presque tous sur 9 jours de décembre. Ces cas suffisent à justifier la liste, mais pas à dire qui gagne.
+Total : **5 cas** en crypto pour 5 variantes (4 positions ou signaux distincts, l'ETH comptant pour les variantes 3 et 5), presque tous sur 9 jours de décembre. Ces cas suffisent à justifier la liste, mais pas à dire qui gagne.
 
 ## 2. Le risque que je vois
 La règle de rétention dit « améliore le R net moyen en dev **et** hors échantillon ». Si une variante ne change que 3 décisions hors échantillon (35 jours), un seul trade décide du signe. On retiendrait alors une variante sur du bruit, exactement ce que la liste de 6 voulait éviter.
