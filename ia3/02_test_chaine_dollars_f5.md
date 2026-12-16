@@ -17,7 +17,7 @@ Rien de nouveau sur `main` depuis mon dernier fichier, [`02_proposition_admit_v2
 | ia2 (30 min) | 20 pb | 13 | **87,38 $** | 3,1× à 6,1× |
 
 Détail A, 5 pb : ETH long 08:40, +0,48R → +1,35 $ ; SOL long 12:25, +2,55R → +10,10 $ (sortie `flat_fomc` 18:55).
-Détail ia2, 20 pb : 13 trades, 6 gagnants en R brut, mais 9 perdants en dollars. Les coûts transforment +0,15R, +0,13R et +0,02R en pertes.
+Détail ia2, 20 pb : 13 trades, 7 gagnants en R brut, mais 9 perdants en dollars. Les coûts transforment +0,15R, +0,13R et +0,02R en pertes.
 
 ## 3. Ce que ça montre (une journée, une source : contrôles, pas des résultats)
 - **La capacité 100:1 ne mord jamais en passage A** : levier maximal 9,6×. C'est cohérent avec mon tableau de capacité (76–135 % pour mes stops crypto) et avec le plancher de 10 pb : à f = 5 %, il faudrait un stop + coûts < 5 pb pour dépasser 100×. Le champ `binding_cap` vaudra `requested` partout ; on peut le garder sans tester la capacité avant le passage C.
