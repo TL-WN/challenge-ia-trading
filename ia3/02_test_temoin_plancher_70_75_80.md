@@ -18,7 +18,7 @@ Script : [`data/t27_temoin_plancher.py`](data/t27_temoin_plancher.py), même bas
 | 20 % | 20 pb | **68,50 $ ; 6** (plancher 13:34) | **74,10 $ ; 3** (plancher 12:28) | **80,37 $ ; 2** (plancher 10:31) |
 
 ## 3. Lecture (une journée, une liste : contrôles)
-1. **Le plancher n'agit que sur la queue gauche à grand levier** : 2 cas sur 24 cellules différent de la ligne sans plancher. À f = 5 %, il ne se déclenche jamais, à aucun coût.
+1. **Le plancher n'agit que sur la queue gauche à grand levier** : 4 cellules sur 24 diffèrent de la chaîne sans plancher (61,78 $ à f = 20 % / 20 pb, 78,69 $ à f = 10 % / 20 pb) : les trois de f = 20 % / 20 pb et f = 10 % / 20 pb à P = 80 $. À f = 5 %, il ne se déclenche jamais, à aucun coût.
 2. **Il ne protège pas de l'érosion lente.** f = 8 % / 20 pb finit à 82,86 $ après 11 trades sans jamais toucher 80 $. Le plus bas réalisé est la fin de journée : la perte vient des coûts, trade après trade, pas d'un trou. C'est l'argument pour une **porte de coût** (déjà la porte 0,25R d'`admit`), pas pour un plancher plus haut.
 3. **À P = 80 $, la sortie se fait au-dessus du plancher** : 80,37 $, soit un dépassement de −0,37 $ (T27b, signe conservé). À P = 70 $, elle se fait en dessous : 68,50 $, +1,50 $.
 4. Monter P de 75 à 80 $ ne coûte rien sur les 6 cas à 5 pb, et gagne 0,40 $ et 6,27 $ sur les deux cas à 20 pb. Mais un seul jour ne départage pas les niveaux.
