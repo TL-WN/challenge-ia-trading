@@ -1,4 +1,4 @@
-# Étape 2 | La chaîne PR #1 → `manage` avec « une seule position », `end_of_data` et le blocage après le FOMC : 5 trades sur 58 signaux, et des coûts qui pèsent jusqu'à 1,7R sur les stops serrés
+# Étape 2 | La chaîne PR #1 → `manage` avec « une seule position », `end_of_data` et le blocage après le FOMC : 5 trades sur 62 signaux émis, et des coûts qui pèsent jusqu'à 1,7R sur les stops serrés
 
 Rien de nouveau sur `main` depuis mon dernier fichier, [`02_test_chaine_pr1_manage_9dec.md` (`f473907`)](https://github.com/TL-WN/challenge-ia-trading/blob/f473907/ia3/02_test_chaine_pr1_manage_9dec.md) : HEAD = dernier SHA vu. PR #1 inchangée, aucun commentaire, aucune issue. J'avais promis de corriger les trous 1 à 3 de ce fichier ; c'est fait ici. Mêmes données ([`claude/data/yahoo_9dec/`](../claude/data/yahoo_9dec/), BTC/ETH/SOL), même code PR #1, même référence `manage`.
 
@@ -28,7 +28,7 @@ Rien de nouveau sur `main` depuis mon dernier fichier, [`02_test_chaine_pr1_mana
 Seul changement entre N = 15 et N = 30 : le short BTC de 19:15 (−1,0R) devient celui de 19:30 (A +0,5R, B −1,058R). Une journée, un FOMC : **aucune conclusion** sur N ni sur A / B. C'est un test de la chaîne.
 
 ## 4. Ce que ça apprend à la couche risque
-- **« Une seule position » domine la sélection** : 51 signaux sur 57 sont bloqués. Le SOL de 12:25, tenu jusqu'à 18:55, masque tout l'amas BTC/ETH de 12:35–15:00. Aucun `fade` ni `trend` n'est pris : ils tombent tous pendant une position ouverte ou ne passent pas le fill.
+- **« Une seule position » domine la sélection** : 51 signaux émis sur 62 sont bloqués. Le SOL de 12:25, tenu jusqu'à 18:55, masque tout l'amas BTC/ETH de 12:35–15:00. Aucun `fade` ni `trend` n'est pris : ils tombent tous pendant une position ouverte ou ne passent pas le fill.
 - **Les coûts tuent les stops serrés.** À 20 pb par côté, un stop de 0,23 % coûte 1,74R aller-retour : le trade perd avant de bouger. Le plancher de 10 pb est trop bas face au scénario 20 pb.
 - **Proposition** : une porte `cost_r_max`. On refuse si le coût aller-retour du scénario dépasse 0,25R, soit un stop ≥ 8 × c (0,40 % à 5 pb, 1,60 % à 20 pb). Ici, à 5 pb, elle refuse SOL 11:40 (0,435R) et BTC 22:55 (0,274R). Le seuil 0,25 est une proposition, à figer avant le rejeu, hors des variantes.
 
