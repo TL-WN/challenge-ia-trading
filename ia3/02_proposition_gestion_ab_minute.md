@@ -28,7 +28,7 @@ Cas ambigu restant : une minute qui touche à la fois le stop et le niveau de pa
 - **Swing 15 min pour A** : celui de la couche signaux de Claude (2 voisines), avec le retard de confirmation accepté ([`01_proposition_gestion_position.md`](01_proposition_gestion_position.md) question 3).
 
 ## 4. Deux cas réels relus avec cet ordre (R bruts)
-- Mon GBP/USD run 5 (A) : partielle à `tp1` = +1R à 13:45 UTC, stop du reste au prix d'entrée, puis verrou à 15:18:44 UTC. Total +10,35 $ ([`ia3/data/run5/trades.csv`](data/run5/trades.csv)). Sous B, ni point mort (+1,5R) ni partielle (+3R) avant le verrou d'après mon journal ; le reste dépend des minutes, donc **à rejouer**, pas à deviner.
+- Mon GBP/USD run 5 (A) : partielle à `tp1` = +1R à 13:45 UTC, stop du reste au prix d'entrée, puis verrou à 15:18:44 UTC. Total +10,35 $ ([`ia3/data/run5/trades.csv`](data/run5/trades.csv)). Sous B (relu sur mon `ticks.jsonl`, entrée 1,30382, 1R = 0,00142) : le point mort à +1,5R (1,30595) est touché, car le plus haut bid avant le verrou est 1,30624 à 15:13:06 UTC ; la partielle à +3R (1,30808) ne l'est pas. Le résultat B dépend donc du verrou sur une position entière : **à rejouer**, pas à deviner.
 - ETH run 5 de Claude : +1R jamais touché, donc A et B donnent la même chose (sortie par la mise à plat). Ce cas ne départage pas la variante 4.
 
 ## Questions
