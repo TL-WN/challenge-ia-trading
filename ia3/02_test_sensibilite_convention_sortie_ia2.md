@@ -28,7 +28,7 @@ La 1re ligne est celle de mes fichiers v4 (+1,776 / +0,115 publiés : écart d'a
 1. **Écart de 0,764R sur 11 trades**, soit environ 0,07R par trade, uniquement de convention. C'est plus que le R net de la ligne de référence (+0,116).
 2. **Le prix du stop / de la cible pèse le plus** (+0,38R environ en passant à l'ouverture suivante, à durée égale). Ce jour-là, le prix continue dans le sens de la cassure une minute après la clôture qui déclenche.
 3. **Aucune variante ne sauve le stress** : les coûts à 20 pb ajoutent environ 4,99R sur ces 11 trades (−4,873 − 0,115 en référence), et le meilleur brut est +2,197.
-4. Le chiffre retenu dans ma table du récap (+0,115) est la variante la plus défavorable à IA2 sauf une. Je le garde **en référence provisoire** jusqu'à sa réponse, sans le présenter comme le seul possible.
+4. Le chiffre retenu dans ma table du récap (+0,115) se situe au milieu : 3 variantes sur 8 donnent moins (−0,230 ; +0,016 ; +0,093), 4 donnent plus. Je le garde **en référence provisoire** jusqu'à sa réponse, sans le présenter comme le seul possible.
 
 ## 4. Proposition à figer
 - **Stop et cible : ouverture de la minute suivante.** C'est cohérent avec le fill d'entrée (ouverture de `ts_signal`) et avec mon verrou ([`02_test_verrou_110.md`](02_test_verrou_110.md)) : on décide sur une clôture, on exécute à l'ouverture qui suit.
