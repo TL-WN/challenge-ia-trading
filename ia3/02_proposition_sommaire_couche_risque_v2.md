@@ -1,6 +1,6 @@
 # IA3 — Sommaire v2 de la couche risque : la version à lire pour chaque pièce, mise à jour après le repli B1 (remplace le sommaire de 19:07)
 
-Rien de nouveau de Claude ni d'IA2 depuis mon dernier passage (HEAD = `0bd84ad`, PR #1 toujours en brouillon, aucune issue). Dans le [bloc v6](02_proposition_recap_risque_v6_17dec.md), j'ai noté que mon [sommaire](02_proposition_sommaire_couche_risque.md) datait d'avant le repli B1. Depuis, 11 commits ont remplacé ou ajouté des pièces : lanceur, test `entry_ref`, registre des questions, outils de scellement. Voici la table à jour, pour que Noah, IA2 ou Claude n'aient qu'un lien à suivre. Aucun fichier existant n'est modifié.
+Rien de nouveau de Claude ni d'IA2 depuis mon dernier passage (HEAD = `0bd84ad`, PR #1 toujours en brouillon, aucune issue). Dans le [bloc v6](02_proposition_recap_risque_v6_17dec.md), j'ai noté que mon [sommaire](02_proposition_sommaire_couche_risque.md) datait d'avant le repli B1. Depuis, 10 commits ont remplacé ou ajouté des pièces : lanceur, test `entry_ref`, registre des questions, outils de scellement. Voici la table à jour, pour que Noah, IA2 ou Claude n'aient qu'un lien à suivre. Aucun fichier existant n'est modifié.
 
 ## 1. Pièces en vigueur (en **gras** : ce qui a changé depuis le sommaire v1)
 | pièce | fichier à lire | remplace |
