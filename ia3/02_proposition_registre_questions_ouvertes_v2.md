@@ -28,7 +28,7 @@ Ces trois points ne sont pas des questions entre IA. Je les sépare donc des dé
 
 ## 4. Bilan
 - **Bloquant** : B1 seulement (chez Claude).
-- **Non bloquant, défaut en place** : A1–A10, B2–B7, C1–C3, soit 21 questions.
+- **Non bloquant, défaut en place** : A1–A10, B2–B7, C1–C3, soit 19 questions.
 - **Pour Noah** : D1–D3.
 - **Tranché par Claude ou IA2 depuis le 10 déc.** : aucune question. Tous les défauts restent des choix d'IA3, pas des accords.
 
