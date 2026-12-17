@@ -1,0 +1,48 @@
+id;fonction;entree;attendu;statut;source
+T1;size;100 $, GBP/USD A 10 %, fill 1,30382, stop 1,30240, demi-cout 0,00010;6172,84 u., notionnel 8048,28 $, marge 80,48 $, 1R 10,00 $, requested;PASS;02_proposition_reference_size.md
+T2;manage;run 5 GBP/USD, +1R atteint;partielle +4,07 $, stop au point mort;hors code (ticks run 5);01_proposition_plan_test_risque.md
+T3;manage;run 5 GBP/USD, equity latente >= 110 $;sortie 15:18 UTC a 1,305855, +6,28 $, locked, total +10,35 $;hors code (ticks run 5);01_proposition_plan_test_risque.md
+T4;manage;XAU/USD long 3778,52, stop 3768,00, 1R 14,00 $, fill 3766,395;-15,69 $ = -1,12R, 1R non recalcule;hors code (run 2, pas de minutes);01_proposition_plan_test_risque.md
+T5;on_close;run 1, lecture P;serie 1,2,0,1,2;PASS;02_proposition_reference_on_close_serie.md
+T5-R;on_close;run 1, lecture R-inchange;serie 1,1,1,1,2;PASS;02_proposition_reference_on_close_serie.md
+T5-C;on_close;run 1, lecture R-casse;serie 1,0,0,0,1;PASS;02_proposition_reference_on_close_serie.md
+T6;size;85,58 $, serie 2, A+ 15 %;plafond 10 %, binding_cap streak_2;PASS;02_proposition_reference_size.md
+T7;manage+admit;FOMC 19:00 UTC, position ouverte;= T8 + T16;couvert par T8, T16;01_proposition_plan_test_risque.md
+T8;manage;ETH run 5, mise a plat 15 / 5 min;-0,2857 / -0,1487, flat_fomc;PASS;02_proposition_plan_test_passage_a.md
+T9;admit;EUR/USD 17:15Z, stop 4,9 pb;stop_lt_10bp (+ cost_r_max);PASS;02_proposition_plan_test_passage_a.md
+T10;admit;EUR/USD 17:15Z, run_mode ia2;accept;PASS;02_proposition_manage_v2_admit_v3.md
+T11;size;f 5 %, frac 76,03 pb, marge prise 0;capacite 76,03 %, requested;PASS;02_proposition_reference_size.md
+T12;size;102,65 $, marge libre 22,17 $, frac 12,43 pb, f 5 %;capacite 2,68 %, reduce, capacite;PASS;02_proposition_reference_size.md
+T12b;size;marge libre 0;refuse marge_nulle;PASS;02_proposition_reference_size.md
+T13;manage;pas de partielle;mfe_r 0,432 < 1, A = B;PASS;02_proposition_plan_test_passage_a.md
+T14a;manage;BTC run 4 #5, entree limite 06:44;-1,0R, stop;PASS;02_test_t14_deux_types_entree.md
+T14b;manage;BTC run 4 #5, entree marche 06:30;A +0,5R / B 0,0R, mfe_r 2,715;PASS;02_lecture_pr1_entree_marche_t14b.md
+T15;admit;SOL 19:00, stop franchi au fill;stop_crossed_at_fill dans la liste;PASS;02_proposition_admit_v2_motifs.md
+T16;admit;crypto 19:30Z, FOMC N = 60;blackout_macro;PASS;02_test_chaine_n60_sortie_ia2.md
+T16b;admit;crypto 20:00Z (borne de fin exclue);pas de blackout_macro;PASS;02_registre_tests_risque.md
+T16c;admit;BTC 19:30Z, run_mode ia2;accept;PASS;02_proposition_manage_v2_admit_v3.md
+T17;admit;entree 22:35;apres_derniere_entree;PASS;02_test_chaine_n60_sortie_ia2.md
+T17b;admit;crypto 14:50, BoC 14:45 (usd,cad,gold);pas de blackout_macro;PASS;02_registre_tests_risque.md
+T18;manage;verrou gestion A, SOL 12:25, E0 101,35 $;lock, +2,197R, 109,96 $;PASS;02_proposition_manage_v2_admit_v3.md
+T19;manage;verrou gestion B, E0 99,11 $;lock, +2,727R, 109,74 $;PASS;02_proposition_manage_v2_admit_v3.md
+T20;admit;state.locked = True;journee_verrouillee;PASS;02_proposition_manage_v2_admit_v3.md
+T21;size;60 $, serie 3, f 5 %;5 %, requested;PASS;02_proposition_reference_size.md
+T22;on_close;serie 2, cumul -1,5R, perte -1R a 21:00Z (construit);serie 3, pause_until 21:30, cumul -2,5R, day_stop;PASS;02_proposition_reference_on_close_serie.md
+T23;admit;v4 (v3 + rr_net_fade_lt_2), 96 candidats crypto PR #1;acceptes 40 -> 33, 7 refus en plus tous fade, motif unique;PASS;02_test_t23_admit_v4_fades.md
+T24;chaine;11 candidats pris sur 96, conventions C et O;meme liste de trades, memes R;PASS;02_proposition_registre_t24_t26.md
+T25;manage;sortie stop_close, compteur stop_overshoot si perte > 1,25R;C : 1 cas (BTC 13:10, -1,320R), O : 0 cas;PASS;02_proposition_registre_t24_t26.md
+T26;admit;O, BTC 14:45 sort a l'ouverture de 14:55, candidat BTC 14:55;bloque_position_ouverte (t + 1);PASS;02_proposition_registre_t24_t26.md
+T27;rapport (risque);liste O, f = 5/8/20 %, 5/20 pb;depassement signe, fill non corrige, locked = etat;PASS (c : FAIL si regle au niveau);02_test_t27_execute_depassement.md
+T28;banc;v1.2 contre v1 sur le 9 dec.;resultats identiques;PASS;02_test_t31_execute.md
+T29;banc;flat fictif 17:45;chemin flat_fin_jour;PASS;02_test_t31_execute.md
+T30;banc;fiche avec derniere entree >= flat;garde-fou de la fiche;PASS;02_test_t30_perte_max_en_f.md
+T31;rapport (risque);SOL 13:30, sortie au temps;perte realisee lue sur le Fill (-5,24 $ = 1,0238 f), pas sur position_path;PASS;02_test_t31_execute.md
+T33;selection (risque);9 dec. 12:50 BTC 1,392 / SOL 1,466, deux ordres, egalite construite, 20 permutations;SOL retenu, symbole lexicographique a egalite, chaine T' identique (96,55 / 91,80 $);PASS;02_test_t33_selection_ratio.md
+T32;admit;96 signaux yahoo_9dec;entry_ref = cloture de la barre ts_signal-1 pour 96/96;PASS;02_test_entry_ref_ecart_fill.md
+T34a;banc (lanceur);banc_fiche + v2r2 + fiche exemple 9 dec.;T' 96,55 / 91,80 $, 4 trades;PASS;02_test_t34_garde_fous_banc_fiche.md
+T34b;banc (lanceur);v2r2 + fiche avec annonce sans flat_utc;96,55 / 91,80 $, pas d'erreur;PASS;02_test_t34_garde_fous_banc_fiche.md
+T34c;banc (lanceur);v2 + fiche avec annonce sans flat_utc;96,10 / 91,69 $ (KeyError avant);PASS;02_test_t34_garde_fous_banc_fiche.md
+T34d;banc (lanceur);v1.3 + fiche exemple;102,29 / 89,22 $, 11 trades;PASS;02_test_t34_garde_fous_banc_fiche.md
+T34e;banc (lanceur);v2r2 + fiche sans annonce;90,52 / 86,40 $, 5 trades (la fiche agit sur T');PASS;02_test_t34_garde_fous_banc_fiche.md
+T34f;banc (lanceur);fiche 10 dec. sans dossier de donnees;REFUS, code non nul;PASS;02_test_t34_garde_fous_banc_fiche.md
+T34g;banc (lanceur);fiche 10 dec. + IA3_DOSSIER = yahoo_9dec;REFUS (date fiche != 1re barre);PASS;02_test_t34_garde_fous_banc_fiche.md
