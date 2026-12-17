@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "date": "2026-12-09",
+ "dossier": "claude/data/yahoo_9dec",
+ "seance": {
+  "derniere_entree_utc": "22:30",
+  "flat_fin_jour_utc": "22:55"
+ },
+ "evenements": [
+  {
+   "nom": "FOMC",
+   "flat_utc": "16:50",
+   "blackout_utc": [
+    "16:50",
+    "17:30"
+   ]
+  }
+ ],
+ "note": "Fiche de TEST IA3 (plomberie) : FOMC fictif deplace a 16:50 pour verifier que la mise a plat suit la fiche et non FLAT=18:55 en dur. Pas un scenario de marche."
+}
