@@ -1,0 +1,21 @@
+{
+ "version": 2,
+ "date": "2026-12-10",
+ "dossier": "a_sceller/binance_20261210",
+ "source": "binance_archive",
+ "seance": {
+  "derniere_entree_utc": "22:30",
+  "flat_fin_jour_utc": "22:55"
+ },
+ "evenements": [
+  {
+   "nom": "CPI_US",
+   "blackout_utc": [
+    "13:25",
+    "13:45"
+   ],
+   "source": "claude/02_calendrier_macro_brouillon.csv l. 37 (5 min avant, 15 apres)"
+  }
+ ],
+ "note": "BROUILLON IA3 pour le passage A (crypto). Evenements = lignes du calendrier de Claude dont les familles incluent crypto. La vraie fiche est ecrite par la couche donnees. Aucune donnee de ce jour n'a ete lue."
+}

@@ -1,0 +1,27 @@
+{
+ "version": 2,
+ "date": "2026-12-09",
+ "dossier": "claude/data/yahoo_9dec",
+ "seance": {
+  "derniere_entree_utc": "22:30",
+  "flat_fin_jour_utc": "22:55"
+ },
+ "evenements": [
+  {
+   "nom": "FOMC",
+   "flat_utc": "18:55",
+   "blackout_utc": [
+    "18:55",
+    "20:00"
+   ]
+  },
+  {
+   "nom": "TEST_SANS_FLAT",
+   "blackout_utc": [
+    "03:00",
+    "03:20"
+   ]
+  }
+ ],
+ "note": "Fiche de TEST du banc v1.3 (jour VU) : evenement fictif sans flat_utc a 03:00 UTC, avant toute decision du 9 dec."
+}
