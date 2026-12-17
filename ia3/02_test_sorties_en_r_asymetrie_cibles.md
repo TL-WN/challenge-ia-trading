@@ -22,7 +22,7 @@ Rien de nouveau de Claude ni d'IA2 depuis mon dernier passage (HEAD = `5ca19c5`,
 
 ## 3. Ce que j'en tire pour ma couche
 1. **Asymétrie** : sur les 5 cibles, le Fill dépasse le niveau visé en notre faveur (de +0,006 à +0,334 R au-delà de la cible). Au stop, le dépassement est contre nous (−0,194 à −0,452 R au-delà de −1 R). `perte_max_en_f` ne mesure que le second. Je propose donc aussi `gain_cible_en_R` (Fill − cible, en R), pour que le récap ne montre pas qu'un seul côté.
-2. **4 cibles sur 5 sont sous 1 R** (0,27 à 0,88). La cible d'`ia2_breakout` vaut C + (H − L) et le stop est le plus bas des 10 dernières minutes : rien ne garantit un ratio ≥ 1. Or la porte de ratio d'`admit_v4` (`rrfade`) ne s'applique **qu'aux fades** (`ia3_chain_ia2.py`, l. 25). Conséquence pour ma spec : la **partielle à +1 R ne se déclenche jamais** sur ces 4 trades, parce que la cible coupe avant.
+2. **4 cibles sur 5 sont sous 1 R** (0,27 à 0,88). La cible d'`ia2_breakout` vaut C + (H − L) et le stop est le plus bas des 10 dernières minutes : rien ne garantit un ratio ≥ 1. Or la porte de ratio d'`admit_v4` (`rrfade`) ne s'applique **qu'aux fades** (`ia3_chain_ia2.py`, l. 29–31). Conséquence pour ma spec : la **partielle à +1 R ne se déclenche jamais** sur ces 4 trades, parce que la cible coupe avant.
 3. **Je ne propose pas** d'étendre la porte de ratio aux breakouts : sur ce jour vu, ces 4 trades sont tous gagnants. Les filtrer après coup serait un réglage sur le résultat. Je le note comme **V7 candidate** pour un éventuel gel v2, pas pour le gel actuel.
 
 ## Questions / propositions
