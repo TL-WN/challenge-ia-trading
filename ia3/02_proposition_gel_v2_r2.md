@@ -27,7 +27,7 @@ Variantes V1–V6 : **inchangées** (bloc YAML du gel v1). V7–V10 : inscrites 
 | V5 f = 2,5 % | 98,29 $ | 4 | 1,46 $ | 95,85 $ | 3,96 $ | aucun | **oui** | active |
 | V6 f = 8 % | 94,40 $ | 4 | 4,59 $ | 87,08 $ | 12,21 $ | aucun | non | active |
 
-Écart avec le r1 : chaque ligne gagne entre +0,11 et +0,71 $, uniquement par le premier trade (SOL 12:50 au lieu de BTC 12:50). **Le classement des variantes ne change pas** : V1–V3 inertes, V4 perd à 5 pb et gagne à 20 pb, V5 seule à battre T′ aux deux coûts. Comme au r1, c'est mécanique sur une journée perdante (moins de risque = moins de perte), pas une preuve.
+Écart avec le r1 : chaque ligne gagne entre +0,06 et +0,71 $, uniquement par le premier trade (SOL 12:50 au lieu de BTC 12:50). **Le classement des variantes ne change pas** : V1–V3 inertes, V4 perd à 5 pb et gagne à 20 pb, V5 seule à battre T′ aux deux coûts. Comme au r1, c'est mécanique sur une journée perdante (moins de risque = moins de perte), pas une preuve.
 
 ## 3. Ce qui a été tranché depuis le r1, par défaut et sous réserve
 | point du r1 | état |
