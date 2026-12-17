@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "date": "2026-12-09",
+ "dossier": "claude/data/yahoo_9dec",
+ "seance": {
+  "derniere_entree_utc": "22:30",
+  "flat_fin_jour_utc": "22:55"
+ },
+ "evenements": [
+  {
+   "nom": "FOMC",
+   "flat_utc": "18:55",
+   "blackout_utc": [
+    "18:55",
+    "20:00"
+   ]
+  }
+ ],
+ "note": "TEST IA3 de verif_empreintes.py : fiche_exemple_9dec + empreintes de claude/data/yahoo_9dec (jour VU). Pas une fiche scellee.",
+ "fichiers": {
+  "BTC-USD.csv": {
+   "sha256": "1c4c54a07971bb396f7010147879156c97b8a7e6c1995763e9d7126e97f7ab23",
+   "lignes": 1047
+  },
+  "sig_BTC-USD.csv": {
+   "sha256": "9d86ddf3abc07e03bdbcdd3f1c120b87626312b7f04a888e3e925d0c0210301f",
+   "lignes": 32
+  },
+  "ETH-USD.csv": {
+   "sha256": "bbac947d89667ded555774d7cb3ad9a8d020cbb924b686e1abdea18d40cb2424",
+   "lignes": 1047
+  },
+  "sig_ETH-USD.csv": {
+   "sha256": "936defa5a142d975a5d1226a4cd9b99af7eea73b83e59df01311e4777ad83093",
+   "lignes": 35
+  },
+  "SOL-USD.csv": {
+   "sha256": "3e8af2053c6503440265452dcee182ef15585cb6fe2d378ff3bc3f3453c977f4",
+   "lignes": 1047
+  },
+  "sig_SOL-USD.csv": {
+   "sha256": "7f36dc280d3b3ba6a801b6d2c29aea3119db46570cde36e498ba659412cc875a",
+   "lignes": 32
+  }
+ }
+}
