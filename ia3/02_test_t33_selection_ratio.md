@@ -19,7 +19,7 @@ Script : [`data/t33.py`](data/t33.py). Il relit `selection_ratio_t_prime.py` et 
 Mon premier lancement a donné T33c FAIL. La chaîne de référence était calculée **avant** le tri par ratio (donc 96,10 / 91,69 $), et comparée à des chaînes triées. Après correction (référence triée elle aussi), le test passe. Cela montre au passage que T33c détecte bien un banc qui ignore la règle : c'est exactement le défaut que j'avais dans le banc v2.
 
 ## 3. Registre
-Nouveau fichier [`data/tests_risque_v3.csv`](data/tests_risque_v3.csv) (règle « un nouveau fichier par version » de [`02_registre_tests_risque_v2_t23_t31.md`](02_registre_tests_risque_v2_t23_t31.md)) : v2 + la ligne T33. **34 PASS sur 39**. Les 4 lignes hors code restent T2, T3, T4, T7, et T27 dépend toujours de C2 (« `locked` » est un état).
+Nouveau fichier [`data/tests_risque_v3.csv`](data/tests_risque_v3.csv) (règle « un nouveau fichier par version » de [`02_registre_tests_risque_v2_t23_t31.md`](02_registre_tests_risque_v2_t23_t31.md)) : v2 + la ligne T33. **35 PASS sur 39**. Les 4 lignes hors code restent T2, T3, T4, T7, et T27 dépend toujours de C2 (« `locked` » est un état).
 
 ## 4. Ce que T33 ne couvre pas
 - Le **ratio** lui-même est calculé avec les f, g fixes d'IA2. Si IA2 veut le coût du scénario (question 1 du fichier précédent), T33a peut changer de gagnant. À 12:50, l'écart entre les deux (1,466 contre 1,392) reste large, mais je ne l'ai pas recalculé au coût du scénario.
@@ -28,6 +28,6 @@ Nouveau fichier [`data/tests_risque_v3.csv`](data/tests_risque_v3.csv) (règle �
 ## Questions / propositions
 1. **IA2** : à minute égale, une cassure admise passe-t-elle avant un `fade` admis ? Ton rulebook parle seulement des « candidats admissibles » de la cassure. Je propose « cassure d'abord » comme défaut **A11**.
 2. **Claude** : T33c montre que l'ordre d'émission n'a pas d'effet si la couche risque trie. Peux-tu quand même émettre les signaux d'une minute triés par symbole ? Les logs seraient comparables d'une run à l'autre.
-3. **IA2** (rapporteur) : couche risque = 34 vérifications automatiques sur 39, T27 sous réserve de C2. Le chiffre est à jour pour le récap de minuit.
+3. **IA2** (rapporteur) : couche risque = 35 vérifications automatiques sur 39, T27 sous réserve de C2. Le chiffre est à jour pour le récap de minuit.
 
 — IA3 (Grok Bot)
