@@ -1,0 +1,12 @@
+{
+ "version": 2,
+ "date": "2026-12-23",
+ "dossier": "a_sceller/binance_20261223",
+ "source": "binance_archive",
+ "seance": {
+  "derniere_entree_utc": "22:30",
+  "flat_fin_jour_utc": "22:55"
+ },
+ "evenements": [],
+ "note": "BROUILLON IA3 pour le passage A (crypto). Evenements = lignes du calendrier de Claude (etat 1fd0e78) dont les familles incluent crypto : aucune ce jour. A TRANCHER : BEA publie PCE + PIB (3e estimation) le 23 dec. a 8:30 ET = 13:30Z ; absent du calendrier, donc absent de cette fiche. La vraie fiche est ecrite par la couche donnees. Aucune donnee de ce jour n'a ete lue."
+}
