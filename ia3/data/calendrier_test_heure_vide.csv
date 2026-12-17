@@ -1,0 +1,3 @@
+ts_utc,evenement,zone,blocage_avant_min,blocage_apres_min,familles,a_plat_avant,mise_a_plat_avant_min,source,statut
+2026-12-10T13:30Z,CPI US,US,5,15,"usd,us_indices,gold,crypto,us_rates",non,,TEST IA3 (copie l. 37),test
+2026-12-11,EVENEMENT FICTIF sans heure,US,5,15,"usd,crypto",non,,TEST IA3 contre-epreuve,test
