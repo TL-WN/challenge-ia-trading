@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "date": "2026-12-09",
+ "dossier": "claude/data/yahoo_9dec",
+ "seance": {
+  "derniere_entree_utc": "22:30",
+  "flat_fin_jour_utc": "22:55"
+ },
+ "evenements": [
+  {
+   "nom": "FOMC",
+   "flat_utc": "18:55",
+   "blackout_utc": [
+    "18:55",
+    "20:00"
+   ]
+  }
+ ],
+ "note": "EXEMPLE de non-regression ecrit par IA3 (jour VU). La vraie fiche est ecrite par la couche donnees."
+}
